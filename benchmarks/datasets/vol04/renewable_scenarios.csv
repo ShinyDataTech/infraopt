@@ -1,0 +1,4 @@
+scenario_id,prob,renewable_mw
+LowWind,0.25,20.0
+MedWind,0.50,65.0
+HighWind,0.25,110.0

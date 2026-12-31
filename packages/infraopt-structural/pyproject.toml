@@ -1,0 +1,15 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "infraopt-structural"
+version = "0.1.0"
+description = "Volume 5 structural and building systems optimization recipes for infraopt"
+requires-python = ">=3.11,<3.14"
+dependencies = [
+    "infraopt-core",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/infraopt"]

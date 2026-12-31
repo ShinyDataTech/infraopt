@@ -1,0 +1,18 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "infraopt-transport"
+version = "0.1.0"
+description = "Volume 2 transportation and mobility optimization recipes for infraopt"
+requires-python = ">=3.11,<3.14"
+dependencies = [
+    "infraopt-core",
+    "ortools>=9.10",
+    "cvxpy>=1.5",
+    "osqp>=0.6.5",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/infraopt"]

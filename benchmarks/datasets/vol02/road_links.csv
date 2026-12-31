@@ -1,0 +1,6 @@
+link_id,from_node,to_node,length_km,free_speed_kmh,capacity_vph
+L1,A,B,3.0,60.0,1000.0
+L2,A,C,2.5,50.0,800.0
+L3,B,D,2.5,50.0,800.0
+L4,C,D,3.0,60.0,1000.0
+L5,B,C,1.2,40.0,600.0

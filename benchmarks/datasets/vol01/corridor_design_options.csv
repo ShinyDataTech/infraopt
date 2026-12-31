@@ -1,0 +1,4 @@
+parameter,lower_bound,upper_bound,unit,description
+berm_height_m,0.8,3.2,m,Coastal flood protection crest height
+permeable_frac,0.10,0.75,fraction,Share of corridor surface using permeable pavement
+scm_fraction,0.0,0.55,fraction,Supplementary cementitious material replacement

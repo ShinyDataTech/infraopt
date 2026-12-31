@@ -1,0 +1,7 @@
+project_id,corridor_id,sector,direct_cost_nzd,annual_risk_cost_nzd
+DO-W1,MainSt,water,320000.0,95000.0
+DO-R1,MainSt,transport,210000.0,62000.0
+DO-P1,MainSt,power,180000.0,55000.0
+DO-W2,HighSt,water,290000.0,88000.0
+DO-R2,HighSt,transport,195000.0,58000.0
+DO-F1,HighSt,fiber,95000.0,28000.0

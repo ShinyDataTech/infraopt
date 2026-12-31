@@ -1,0 +1,5 @@
+unit_id,min_output_m3h,max_output_m3h,power_coeff_kw_per_m3h,no_load_kw,startup_cost_dollar,min_up_hours,sym_group
+PUMP_A1,30.0,90.0,0.42,8.0,45.0,2,G1
+PUMP_A2,30.0,90.0,0.42,8.0,45.0,2,G1
+PUMP_B1,40.0,110.0,0.38,11.0,60.0,3,G2
+PUMP_B2,40.0,110.0,0.38,11.0,60.0,3,G2

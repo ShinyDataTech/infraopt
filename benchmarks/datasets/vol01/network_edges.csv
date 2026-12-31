@@ -1,0 +1,6 @@
+edge_id,from_node,to_node,length_m,capacity,unit_cost
+E1,N1,N2,500.0,70.0,2.0
+E2,N1,N3,800.0,60.0,3.5
+E3,N2,N3,400.0,50.0,1.0
+E4,N2,N4,700.0,65.0,2.5
+E5,N3,N4,600.0,40.0,1.5

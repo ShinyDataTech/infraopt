@@ -1,0 +1,4 @@
+attr,min_val,max_val
+binder,320.0,400.0
+coarse_agg,950.0,1200.0
+recycled_frac,100.0,

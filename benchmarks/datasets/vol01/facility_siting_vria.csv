@@ -1,0 +1,6 @@
+facility_id,name,fixed_cost_dollar,capacity_t,zone_hint
+D1,Northgate Depot,480000.0,140.0,North
+D2,Westbrook Yard,430000.0,130.0,West
+D3,Midtown Central Hub,620000.0,220.0,Central
+D4,Southport Base,510000.0,160.0,South
+D5,Eastbay Station,390000.0,110.0,East

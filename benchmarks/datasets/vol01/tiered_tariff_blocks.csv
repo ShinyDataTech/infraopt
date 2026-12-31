@@ -1,0 +1,5 @@
+tier_id,upper_flow_m3h,unit_rate_dollar_m3
+T1,40.0,0.12
+T2,80.0,0.21
+T3,120.0,0.34
+T4,160.0,0.52

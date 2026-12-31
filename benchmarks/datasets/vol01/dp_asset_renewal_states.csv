@@ -1,0 +1,6 @@
+state,label,expected_failure_cost_dollar,prob_stay_do_nothing,prob_worsen_do_nothing,rehab_cost_dollar,replace_cost_dollar
+1,New,500.0,0.72,0.28,15000.0,85000.0
+2,Good,2000.0,0.65,0.35,20000.0,85000.0
+3,Fair,9000.0,0.58,0.42,28000.0,85000.0
+4,Poor,28000.0,0.50,0.50,42000.0,85000.0
+5,Failed,75000.0,1.00,0.00,999999.0,85000.0

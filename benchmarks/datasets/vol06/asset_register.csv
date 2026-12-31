@@ -1,0 +1,9 @@
+asset_id,sector,install_year,expected_life_yr,replacement_cost_nzd,condition_state,cof_score
+RD-001,transport,1998,30,850000.0,4,4.5
+BR-002,transport,1975,65,4200000.0,3,5.0
+WT-003,water,1972,55,1400000.0,5,4.8
+WT-004,water,2005,60,680000.0,2,3.5
+PW-005,power,1988,40,1900000.0,4,4.9
+PW-006,power,2012,45,750000.0,2,3.2
+BL-007,building,1980,50,3100000.0,4,4.2
+BL-008,building,2015,50,1800000.0,1,2.8

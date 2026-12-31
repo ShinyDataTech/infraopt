@@ -1,0 +1,4 @@
+line_id,round_trip_min,hourly_pax,peak_segment_pax_h,max_headway_min
+R1,60.0,600.0,320.0,15.0
+R2,45.0,360.0,180.0,20.0
+R3,90.0,240.0,110.0,30.0

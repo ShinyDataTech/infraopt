@@ -1,0 +1,30 @@
+{
+  "currency": "$",
+  "budgets": [
+    {"period": 1, "budget": 1800000.0, "crew_limit": 42.0},
+    {"period": 2, "budget": 1650000.0, "crew_limit": 38.0},
+    {"period": 3, "budget": 1500000.0, "crew_limit": 35.0}
+  ],
+  "candidates": [
+    {"asset_id": "RD-101", "period": 1, "cost": 420000.0, "value": 82.0, "crew_days": 8.0, "mandatory": false},
+    {"asset_id": "RD-101", "period": 2, "cost": 445000.0, "value": 76.0, "crew_days": 8.0, "mandatory": false},
+    {"asset_id": "BR-204", "period": 1, "cost": 780000.0, "value": 124.0, "crew_days": 14.0, "mandatory": true},
+    {"asset_id": "SW-301", "period": 1, "cost": 310000.0, "value": 64.0, "crew_days": 6.0, "mandatory": false},
+    {"asset_id": "SW-301", "period": 2, "cost": 330000.0, "value": 60.0, "crew_days": 6.0, "mandatory": false},
+    {"asset_id": "WT-402", "period": 1, "cost": 540000.0, "value": 98.0, "crew_days": 11.0, "mandatory": false},
+    {"asset_id": "WT-402", "period": 2, "cost": 565000.0, "value": 94.0, "crew_days": 11.0, "mandatory": false},
+    {"asset_id": "EL-509", "period": 2, "cost": 390000.0, "value": 79.0, "crew_days": 7.0, "mandatory": false},
+    {"asset_id": "EL-509", "period": 3, "cost": 410000.0, "value": 75.0, "crew_days": 7.0, "mandatory": false},
+    {"asset_id": "BR-218", "period": 2, "cost": 690000.0, "value": 118.0, "crew_days": 13.0, "mandatory": false},
+    {"asset_id": "RD-145", "period": 1, "cost": 260000.0, "value": 52.0, "crew_days": 5.0, "mandatory": false},
+    {"asset_id": "RD-145", "period": 3, "cost": 280000.0, "value": 49.0, "crew_days": 5.0, "mandatory": false},
+    {"asset_id": "WT-419", "period": 3, "cost": 480000.0, "value": 91.0, "crew_days": 10.0, "mandatory": false},
+    {"asset_id": "SW-322", "period": 2, "cost": 415000.0, "value": 85.0, "crew_days": 9.0, "mandatory": false},
+    {"asset_id": "SW-322", "period": 3, "cost": 430000.0, "value": 82.0, "crew_days": 9.0, "mandatory": false},
+    {"asset_id": "RD-188", "period": 3, "cost": 360000.0, "value": 71.0, "crew_days": 7.0, "mandatory": false},
+    {"asset_id": "EL-540", "period": 1, "cost": 495000.0, "value": 88.0, "crew_days": 9.0, "mandatory": false},
+    {"asset_id": "EL-540", "period": 3, "cost": 520000.0, "value": 84.0, "crew_days": 9.0, "mandatory": false},
+    {"asset_id": "BR-230", "period": 3, "cost": 610000.0, "value": 112.0, "crew_days": 12.0, "mandatory": true},
+    {"asset_id": "WT-455", "period": 2, "cost": 295000.0, "value": 59.0, "crew_days": 6.0, "mandatory": false}
+  ]
+}

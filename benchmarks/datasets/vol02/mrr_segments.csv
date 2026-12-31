@@ -1,0 +1,5 @@
+segment_id,corridor_id,lane_km,initial_pci,annual_decay_pci
+SEG1,COR_N,2.0,62.0,4.0
+SEG2,COR_N,1.5,58.0,4.5
+SEG3,COR_S,2.5,70.0,3.5
+SEG4,COR_S,1.8,55.0,5.0

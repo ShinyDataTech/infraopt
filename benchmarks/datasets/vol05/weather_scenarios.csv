@@ -1,0 +1,4 @@
+scenario_id,prob,thermal_demand_kwh
+Mild,0.45,180.0
+ColdSnap,0.30,360.0
+Heatwave,0.25,440.0

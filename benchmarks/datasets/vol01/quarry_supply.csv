@@ -1,0 +1,5 @@
+quarry_id,name,capacity_t,unit_extraction_cost_dollar_t,carbon_kg_t
+Q1,Ironridge Basalt,1200.0,18.5,4.2
+Q2,Westcrest Greywacke,900.0,21.0,3.8
+Q3,Southvale Recycled Yard,650.0,16.0,1.9
+Q4,Redstone Sand & Gravel,800.0,23.5,4.8

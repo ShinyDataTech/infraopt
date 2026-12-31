@@ -1,0 +1,4 @@
+bus_id,bus_type,base_kv,load_mw
+B1,slack,220.0,0.0
+B2,pv,220.0,60.0
+B3,pq,220.0,140.0

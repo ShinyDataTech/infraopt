@@ -1,0 +1,5 @@
+scenario,demand,prob
+Low,120.0,0.25
+Base,180.0,0.45
+High,260.0,0.20
+Extreme,340.0,0.10

@@ -1,0 +1,5 @@
+signal_id,distance_m,red_fraction
+S1,0.0,0.45
+S2,400.0,0.42
+S3,850.0,0.48
+S4,1250.0,0.40

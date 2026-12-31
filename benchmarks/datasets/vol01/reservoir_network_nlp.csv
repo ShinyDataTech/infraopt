@@ -1,0 +1,6 @@
+pipe_id,length_m,flow_m3s,hazen_c,corridor
+TM-1,650.0,0.28,130.0,North Trunk
+TM-2,920.0,0.42,125.0,Central Spine
+TM-3,540.0,0.22,135.0,West Branch
+TM-4,780.0,0.35,120.0,South Feeder
+TM-5,410.0,0.16,140.0,East Spur

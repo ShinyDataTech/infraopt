@@ -1,0 +1,6 @@
+node_id,node_type,elevation_m,base_demand_m3s
+R1,reservoir,110.0,0.0
+J1,junction,82.0,0.04
+J2,junction,78.0,0.05
+J3,junction,75.0,0.03
+J4,junction,72.0,0.02

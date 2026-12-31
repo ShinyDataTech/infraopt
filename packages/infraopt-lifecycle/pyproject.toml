@@ -1,0 +1,16 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "infraopt-lifecycle"
+version = "0.1.0"
+description = "Volume 6 lifecycle asset management and AI governance recipes for infraopt"
+requires-python = ">=3.11,<3.14"
+dependencies = [
+    "infraopt-core",
+    "scikit-learn>=1.5",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/infraopt"]

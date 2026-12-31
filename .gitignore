@@ -1,0 +1,33 @@
+# Python virtual environments
+.venv/
+venv/
+ENV/
+
+# Caches & bytecode
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# Build artifacts & packaging
+dist/
+build/
+*.egg-info/
+*.egg
+
+# Secrets & solver licenses
+.env
+.env.*
+*.lic
+gurobi.lic
+
+# OS junk
+.DS_Store
+Thumbs.db
+
+# Large temporary exports (keep curated benchmark datasets)
+*.xlsx
+*.parquet
+!benchmarks/datasets/**/*.parquet

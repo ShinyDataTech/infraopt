@@ -1,0 +1,5 @@
+pipe_id,from_node,to_node,length_m,diameter_m,hazen_c,status,flow_m3s
+P1,R1,J1,600.0,0.35,130.0,open,0.14
+P2,J1,J2,450.0,0.25,130.0,open,0.08
+P3,J1,J3,500.0,0.20,120.0,open,0.05
+P4,J2,J4,350.0,0.20,130.0,open,0.03

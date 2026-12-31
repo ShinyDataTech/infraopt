@@ -1,0 +1,7 @@
+asset_id,diameter_raw,diameter_unit,flow_raw,flow_unit,pressure_raw,pressure_unit,power_raw,power_unit,length_raw,length_unit
+P-101,300.0,mm,120.0,L/s,4.2,bar,45.0,kW,450.0,m
+P-102,0.45,m,0.28,m3/s,380.0,kPa,0.085,MW,0.82,km
+P-103,12.0,in,65.0,L/s,55.0,m_head,28.0,kW,300.0,m
+P-104,250.0,mm,180.0,m3/h,3.5,bar,19.5,kW,610.0,m
+P-105,600.0,mm,0.42,m3/s,62.0,psi,0.12,MW,1.15,km
+P-106,0.20,m,40.0,L/s,410.0,kPa,15.0,kW,280.0,m

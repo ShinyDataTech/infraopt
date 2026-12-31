@@ -1,0 +1,7 @@
+site_id,name,demand_t,priority
+S1,Northbay Link,520.0,1
+S2,Civic Rail Trench,640.0,1
+S3,Westring Seal,430.0,2
+S4,Southmarsh Flood Berm,580.0,1
+S5,Eastway Bus Pad,490.0,2
+S6,Harbor Apron Renewal,390.0,2

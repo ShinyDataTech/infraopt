@@ -1,0 +1,15 @@
+{
+  "currency": "$",
+  "budgets": [
+    {"period": 1, "budget": 1000.0, "crew_limit": 25.0},
+    {"period": 2, "budget": 900.0, "crew_limit": 22.0}
+  ],
+  "candidates": [
+    {"asset_id": "RD-101", "period": 1, "cost": 400.0, "value": 80.0, "crew_days": 8.0, "mandatory": false},
+    {"asset_id": "BR-204", "period": 1, "cost": 550.0, "value": 95.0, "crew_days": 12.0, "mandatory": true},
+    {"asset_id": "SW-301", "period": 1, "cost": 300.0, "value": 55.0, "crew_days": 6.0, "mandatory": false},
+    {"asset_id": "WT-402", "period": 2, "cost": 450.0, "value": 88.0, "crew_days": 10.0, "mandatory": false},
+    {"asset_id": "RD-101", "period": 2, "cost": 420.0, "value": 74.0, "crew_days": 8.0, "mandatory": false},
+    {"asset_id": "EL-509", "period": 2, "cost": 380.0, "value": 70.0, "crew_days": 7.0, "mandatory": false}
+  ]
+}

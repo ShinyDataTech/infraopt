@@ -1,0 +1,5 @@
+period,inflow_ml,demand_ml,transfer_cost_dollar_ml,max_transfer_ml,holding_cost_dollar_ml
+1,55.0,35.0,18.0,90.0,2.0
+2,45.0,65.0,26.0,90.0,2.0
+3,30.0,70.0,34.0,90.0,2.0
+4,65.0,40.0,20.0,90.0,2.0

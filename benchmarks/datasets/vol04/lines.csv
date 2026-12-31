@@ -1,0 +1,4 @@
+line_id,from_bus,to_bus,x_pu,limit_mw,status
+LN1,B1,B2,0.10,120.0,in_service
+LN2,B1,B3,0.15,90.0,in_service
+LN3,B2,B3,0.12,110.0,in_service

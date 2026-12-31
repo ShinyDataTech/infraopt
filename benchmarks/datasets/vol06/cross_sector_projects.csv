@@ -1,0 +1,9 @@
+project_id,sector,capex_nzd,annual_risk_cost_nzd,deadline_year
+PRJ-R1,transport,650000.0,180000.0,
+PRJ-R2,transport,420000.0,115000.0,
+PRJ-W1,water,780000.0,260000.0,3
+PRJ-W2,water,520000.0,145000.0,
+PRJ-P1,power,890000.0,310000.0,4
+PRJ-P2,power,480000.0,130000.0,
+PRJ-B1,building,720000.0,165000.0,
+PRJ-B2,building,360000.0,95000.0,

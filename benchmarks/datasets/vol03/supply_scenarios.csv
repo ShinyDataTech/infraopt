@@ -1,0 +1,10 @@
+scenario_id,source_id,prob,demand_ml,avail_inflow_ml
+Dry,River,0.25,130.0,45.0
+Dry,Bore,0.25,130.0,70.0
+Dry,Recycled,0.25,130.0,60.0
+Normal,River,0.50,105.0,110.0
+Normal,Bore,0.50,105.0,75.0
+Normal,Recycled,0.50,105.0,60.0
+Wet,River,0.25,95.0,120.0
+Wet,Bore,0.25,95.0,80.0
+Wet,Recycled,0.25,95.0,60.0

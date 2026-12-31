@@ -1,0 +1,5 @@
+vehicle_id,arrival_slot,departure_slot,max_power_kw,energy_req_kwh
+EV1,0,8,50.0,160.0
+EV2,1,9,50.0,180.0
+EV3,2,10,40.0,120.0
+EV4,0,7,40.0,140.0

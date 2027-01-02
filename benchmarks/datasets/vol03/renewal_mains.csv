@@ -1,4 +1,4 @@
-pipe_id,length_m,breaks_per_yr,cost_per_break_nzd,replace_cost_nzd
+pipe_id,length_m,breaks_per_yr,cost_per_break_dollar,replace_cost_dollar
 M1,320.0,1.8,24000.0,180000.0
 M2,450.0,1.1,32000.0,240000.0
 M3,280.0,0.7,18000.0,140000.0

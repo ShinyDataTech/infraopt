@@ -1,4 +1,4 @@
-project_id,cost_nzd,lifecycle_carbon_tco2e,equity_resilience_score
+project_id,cost_dollar,lifecycle_carbon_tco2e,equity_resilience_score
 EQ-1,450000.0,320.0,78.0
 EQ-2,680000.0,180.0,92.0
 EQ-3,520000.0,410.0,55.0

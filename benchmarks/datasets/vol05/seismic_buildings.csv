@@ -1,4 +1,4 @@
-building_id,nbs_pct,annual_risk_cost_nzd,retrofit_cost_nzd,deadline_year
+building_id,nbs_pct,annual_risk_cost_dollar,retrofit_cost_dollar,deadline_year
 BLD1,25.0,190000.0,620000.0,3
 BLD2,30.0,140000.0,480000.0,5
 BLD3,42.0,95000.0,350000.0,

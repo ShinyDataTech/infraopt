@@ -1,0 +1,16 @@
+member_id,from_node,to_node,area_mm2,e_mpa,member_group
+M01,N1,N2,1500.0,200000.0,Bottom_Chord
+M02,N2,N3,1500.0,200000.0,Bottom_Chord
+M03,N3,N4,1500.0,200000.0,Bottom_Chord
+M04,N4,N5,1500.0,200000.0,Bottom_Chord
+M05,N6,N7,1500.0,200000.0,Top_Chord
+M06,N7,N8,1500.0,200000.0,Top_Chord
+M07,N8,N9,1500.0,200000.0,Top_Chord
+M08,N1,N6,1500.0,200000.0,Web_Diagonal
+M09,N6,N2,1500.0,200000.0,Web_Diagonal
+M10,N2,N7,1500.0,200000.0,Web_Diagonal
+M11,N7,N3,1500.0,200000.0,Web_Diagonal
+M12,N3,N8,1500.0,200000.0,Web_Diagonal
+M13,N8,N4,1500.0,200000.0,Web_Diagonal
+M14,N4,N9,1500.0,200000.0,Web_Diagonal
+M15,N9,N5,1500.0,200000.0,Web_Diagonal

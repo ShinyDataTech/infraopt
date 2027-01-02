@@ -1,4 +1,4 @@
-sku_id,annual_failure_rate,lead_time_days,holding_cost_nzd_yr,stockout_penalty_nzd
+sku_id,annual_failure_rate,lead_time_days,holding_cost_dollar_yr,stockout_penalty_dollar
 BRG-6208,2.4,45.0,650.0,18000.0
 INV-50KW,0.8,90.0,4200.0,95000.0
 IMP-300,1.2,60.0,2100.0,48000.0

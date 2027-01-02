@@ -8,7 +8,7 @@ from infraopt.solvers.router import SolverConfig, solve_pyomo_model
 
 class WWTPEnergyResult(BaseModel):
     status: str
-    grid_cost_nzd: float
+    grid_cost_dollar: float
     total_grid_kwh: float
     total_chp_kwh: float
     chp_dispatch_kw: list[float]
@@ -17,8 +17,26 @@ class WWTPEnergyResult(BaseModel):
     dewatering_schedule: list[float]
 
 
+class BiogasStorageSweepPoint(BaseModel):
+    biogas_max_m3: float
+    status: str
+    grid_cost_dollar: float
+    total_chp_kwh: float
+    peak_grid_kw: float
+
+
+class WWTPBiogasComparison(BaseModel):
+    with_chp: WWTPEnergyResult
+    grid_only_cost_dollar: float
+    grid_only_peak_kw: float
+    daily_savings_dollar: float
+    annual_savings_dollar: float
+    co2_avoided_kg_day: float
+    storage_sweep: list[BiogasStorageSweepPoint]
+
+
 def solve_wwtp_energy_dispatch(
-    tariff_nzd_kwh: list[float],
+    tariff_dollar_kwh: list[float],
     oxygen_req_kg_h: list[float],
     base_load_kw: list[float],
     biogas_prod_m3_h: list[float],
@@ -26,7 +44,7 @@ def solve_wwtp_energy_dispatch(
     dewater_power_kw: float = 120.0,
     dewater_hours_req: float = 8.0,
     chp_max_kw: float = 250.0,
-    chp_var_cost_nzd_kwh: float = 0.02,
+    chp_var_cost_dollar_kwh: float = 0.02,
     m3_biogas_per_kwh: float = 0.48,
     biogas_init_m3: float = 500.0,
     biogas_min_m3: float = 100.0,
@@ -35,7 +53,7 @@ def solve_wwtp_energy_dispatch(
 ) -> WWTPEnergyResult:
     """Co-optimize WWTP aeration, biogas CHP generation, and flexible dewatering loads."""
     cfg = solver_cfg or SolverConfig(backend="highs", time_limit_s=15.0)
-    T = len(tariff_nzd_kwh)
+    T = len(tariff_dollar_kwh)
 
     model = pyo.ConcreteModel()
     model.T = pyo.RangeSet(0, T - 1)
@@ -50,8 +68,8 @@ def solve_wwtp_energy_dispatch(
 
     model.obj = pyo.Objective(
         expr=sum(
-            tariff_nzd_kwh[t] * model.p_grid[t]
-            + chp_var_cost_nzd_kwh * model.p_chp[t]
+            tariff_dollar_kwh[t] * model.p_grid[t]
+            + chp_var_cost_dollar_kwh * model.p_chp[t]
             + 0.001 * model.flare[t]
             for t in model.T
         ),
@@ -78,7 +96,7 @@ def solve_wwtp_energy_dispatch(
     if meta.termination.lower() != "optimal":
         return WWTPEnergyResult(
             status=meta.termination,
-            grid_cost_nzd=0.0,
+            grid_cost_dollar=0.0,
             total_grid_kwh=0.0,
             total_chp_kwh=0.0,
             chp_dispatch_kw=[],
@@ -91,15 +109,64 @@ def solve_wwtp_energy_dispatch(
     chp_kw = [round(float(pyo.value(model.p_chp[t])), 2) for t in model.T]
     gas_m3 = [round(float(pyo.value(model.gas[t])), 1) for t in model.T_gas]
     dew = [round(float(pyo.value(model.dewater[t])), 2) for t in model.T]
-    grid_cost = sum(tariff_nzd_kwh[t] * grid_kw[t] for t in range(T))
+    grid_cost = sum(tariff_dollar_kwh[t] * grid_kw[t] for t in range(T))
 
     return WWTPEnergyResult(
         status=meta.termination,
-        grid_cost_nzd=round(grid_cost, 2),
+        grid_cost_dollar=round(grid_cost, 2),
         total_grid_kwh=round(sum(grid_kw), 1),
         total_chp_kwh=round(sum(chp_kw), 1),
         chp_dispatch_kw=chp_kw,
         grid_import_kw=grid_kw,
         biogas_storage_m3=gas_m3,
         dewatering_schedule=dew,
+    )
+
+
+def compare_wwtp_with_and_without_chp(
+    tariff_dollar_kwh: list[float],
+    oxygen_req_kg_h: list[float],
+    base_load_kw: list[float],
+    biogas_prod_m3_h: list[float],
+    dewater_hours_req: float = 8.0,
+    chp_max_kw: float = 250.0,
+    grid_co2_kg_per_kwh: float = 0.28,
+    storage_sizes_m3: tuple[float, ...] = (600.0, 900.0, 1200.0, 1600.0, 2200.0),
+    solver_cfg: SolverConfig | None = None,
+) -> WWTPBiogasComparison:
+    """Compare grid-only WWTP vs. biogas CHP + flexible dewatering and sweep gas holder size."""
+    no_chp = solve_wwtp_energy_dispatch(
+        tariff_dollar_kwh, oxygen_req_kg_h, base_load_kw, biogas_prod_m3_h,
+        dewater_hours_req=dewater_hours_req, chp_max_kw=0.0, solver_cfg=solver_cfg,
+    )
+    with_chp = solve_wwtp_energy_dispatch(
+        tariff_dollar_kwh, oxygen_req_kg_h, base_load_kw, biogas_prod_m3_h,
+        dewater_hours_req=dewater_hours_req, chp_max_kw=chp_max_kw, solver_cfg=solver_cfg,
+    )
+    sweep: list[BiogasStorageSweepPoint] = []
+    for sz in storage_sizes_m3:
+        r = solve_wwtp_energy_dispatch(
+            tariff_dollar_kwh, oxygen_req_kg_h, base_load_kw, biogas_prod_m3_h,
+            dewater_hours_req=dewater_hours_req, chp_max_kw=chp_max_kw,
+            biogas_max_m3=float(sz), solver_cfg=solver_cfg,
+        )
+        sweep.append(
+            BiogasStorageSweepPoint(
+                biogas_max_m3=float(sz),
+                status=r.status,
+                grid_cost_dollar=r.grid_cost_dollar,
+                total_chp_kwh=r.total_chp_kwh,
+                peak_grid_kw=round(max(r.grid_import_kw, default=0.0), 2),
+            )
+        )
+
+    daily_save = no_chp.grid_cost_dollar - with_chp.grid_cost_dollar
+    return WWTPBiogasComparison(
+        with_chp=with_chp,
+        grid_only_cost_dollar=no_chp.grid_cost_dollar,
+        grid_only_peak_kw=round(max(no_chp.grid_import_kw, default=0.0), 2),
+        daily_savings_dollar=round(daily_save, 2),
+        annual_savings_dollar=round(daily_save * 365.0, 2),
+        co2_avoided_kg_day=round(with_chp.total_chp_kwh * grid_co2_kg_per_kwh, 1),
+        storage_sweep=sweep,
     )

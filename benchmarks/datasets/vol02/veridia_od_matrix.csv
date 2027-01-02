@@ -1,0 +1,7 @@
+origin,destination,trips_vph
+N1,N5,1800.0
+N1,N8,900.0
+N1,N10,600.0
+N2,N5,500.0
+N6,N4,450.0
+N6,N5,350.0

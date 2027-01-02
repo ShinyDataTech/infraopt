@@ -1,0 +1,5 @@
+source_id,source_name,reserve_cost_dollar_ml,var_cost_dollar_ml,max_capacity_ml
+River,Riverview Surface Intake,180.0,115.0,130.0
+Bore,Westring Aquifer Borefield,320.0,255.0,90.0
+Recycled,Veridia Recycled Water Plant,440.0,375.0,70.0
+Desal,Coastal Reserve Desalination,760.0,620.0,55.0

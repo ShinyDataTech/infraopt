@@ -1,0 +1,11 @@
+project_id,mode,duration_slots,crews_required,direct_cost_dollar,detour_cost_dollar,affected_link,cap_factor
+WZ1,night_partial,4,1,88000.0,22000.0,L02,0.70
+WZ1,weekend_full,2,1,64000.0,58000.0,L02,0.25
+WZ2,night_partial,3,1,72000.0,19000.0,L06,0.65
+WZ2,weekend_full,2,1,54000.0,46000.0,L06,0.20
+WZ3,night_partial,4,1,95000.0,26000.0,L10,0.60
+WZ3,weekend_full,2,2,70000.0,62000.0,L10,0.15
+WZ4,night_partial,3,1,61000.0,15000.0,L14,0.75
+WZ4,weekend_full,2,1,45000.0,34000.0,L14,0.30
+WZ5,night_partial,3,1,68000.0,18000.0,L07,0.65
+WZ5,weekend_full,1,2,59000.0,49000.0,L07,0.20

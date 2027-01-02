@@ -1,4 +1,4 @@
-"""Recipe 2.4: Two-way arterial green-wave coordination using MAXBAND MILP."""
+"""Recipe 2.4: Two-way arterial green-wave coordination using MAXBAND MILP + cycle/speed sweep."""
 
 import pandas as pd
 import pyomo.environ as pyo
@@ -14,6 +14,15 @@ class MaxbandResult(BaseModel):
     inbound_band_s: float
     bandwidth_efficiency_pct: float
     offsets_s: dict[str, float]
+
+
+class MaxbandSweepPoint(BaseModel):
+    cycle_length_s: float
+    design_speed_kmh: float
+    outbound_band_s: float
+    inbound_band_s: float
+    total_band_s: float
+    efficiency_pct: float
 
 
 def solve_maxband_corridor(
@@ -45,7 +54,6 @@ def solve_maxband_corridor(
     model.b_in = pyo.Var(bounds=(0.0, 1.0))
     model.w_out = pyo.Var(model.I, bounds=(0.0, 1.0))
     model.w_in = pyo.Var(model.I, bounds=(0.0, 1.0))
-    # Tight integer wrap bounds from segment travel time + red difference
     max_wrap = max(4, int(max(t_norm, default=1.0) * 2.5) + 2)
     model.m = pyo.Var(model.Seg, domain=pyo.Integers, bounds=(-max_wrap, max_wrap))
 
@@ -102,3 +110,36 @@ def solve_maxband_corridor(
         bandwidth_efficiency_pct=round(eff_pct, 1),
         offsets_s=offsets,
     )
+
+
+def sweep_maxband_cycle_speed(
+    intersections_df: pd.DataFrame,
+    cycles_s: tuple[float, ...] = (70.0, 80.0, 90.0, 100.0, 110.0),
+    speeds_kmh: tuple[float, ...] = (40.0, 45.0, 50.0, 55.0, 60.0),
+    outbound_weight: float = 0.5,
+    symmetric_bands: bool = True,
+    solver_cfg: SolverConfig | None = None,
+) -> list[MaxbandSweepPoint]:
+    """Sweep cycle length and progression speed to map MAXBAND bandwidth efficiency."""
+    grid: list[MaxbandSweepPoint] = []
+    for cyc in cycles_s:
+        for spd in speeds_kmh:
+            res = solve_maxband_corridor(
+                intersections_df,
+                cycle_length_s=float(cyc),
+                design_speed_kmh=float(spd),
+                outbound_weight=outbound_weight,
+                symmetric_bands=symmetric_bands,
+                solver_cfg=solver_cfg,
+            )
+            grid.append(
+                MaxbandSweepPoint(
+                    cycle_length_s=float(cyc),
+                    design_speed_kmh=float(spd),
+                    outbound_band_s=res.outbound_band_s,
+                    inbound_band_s=res.inbound_band_s,
+                    total_band_s=round(res.outbound_band_s + res.inbound_band_s, 1),
+                    efficiency_pct=res.bandwidth_efficiency_pct,
+                )
+            )
+    return grid

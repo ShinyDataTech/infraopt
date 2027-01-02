@@ -47,7 +47,7 @@ def test_od_skim_and_assignment_poa():
     tolls = compute_first_best_tolls(links, od)
     assert tolls.price_of_anarchy >= 0.999
 
-    cands = pd.DataFrame([{"link_id": "L1", "added_capacity_vph": 400.0, "capex_nzd": 1_000_000.0}])
+    cands = pd.DataFrame([{"link_id": "L1", "added_capacity_vph": 400.0, "capex_dollar": 1_000_000.0}])
     ranked = screen_capacity_upgrades(links, od, cands)
     assert len(ranked) == 1
 
@@ -107,13 +107,13 @@ def test_transit_frequencies_and_crew_roster():
 
     duties = pd.DataFrame(
         [
-            {"duty_id": "D1", "covered_pieces": ["P1", "P2"], "paid_hours": 4.0, "cost_nzd": 200.0},
-            {"duty_id": "D2", "covered_pieces": ["P3"], "paid_hours": 3.0, "cost_nzd": 150.0},
-            {"duty_id": "D3", "covered_pieces": ["P1", "P2", "P3"], "paid_hours": 6.0, "cost_nzd": 400.0},
+            {"duty_id": "D1", "covered_pieces": ["P1", "P2"], "paid_hours": 4.0, "cost_dollar": 200.0},
+            {"duty_id": "D2", "covered_pieces": ["P3"], "paid_hours": 3.0, "cost_dollar": 150.0},
+            {"duty_id": "D3", "covered_pieces": ["P1", "P2", "P3"], "paid_hours": 6.0, "cost_dollar": 400.0},
         ]
     )
     crew = solve_crew_set_cover(["P1", "P2", "P3"], duties)
-    assert crew.total_cost_nzd == pytest.approx(350.0)
+    assert crew.total_cost_dollar == pytest.approx(350.0)
     assert set(crew.selected_duty_ids) == {"D1", "D2"}
 
 
@@ -131,16 +131,16 @@ def test_corridor_mrr_and_workzone_scheduler():
             {"treatment": "overlay", "cost_per_lane_km": 65_000.0, "pci_jump": 35.0},
         ]
     )
-    mrr = solve_corridor_mrr(segs, treats, annual_budget_nzd=250_000.0, horizon_years=5, min_pci=45.0)
+    mrr = solve_corridor_mrr(segs, treats, annual_budget_dollar=250_000.0, horizon_years=5, min_pci=45.0)
     assert mrr.status.lower() == "optimal"
     assert mrr.avg_final_pci >= 45.0
 
     modes = pd.DataFrame(
         [
-            {"project_id": "WZ1", "mode": "night", "duration_slots": 4, "crews_required": 1, "direct_cost_nzd": 85_000.0, "detour_cost_nzd": 20_000.0},
-            {"project_id": "WZ1", "mode": "weekend", "duration_slots": 2, "crews_required": 1, "direct_cost_nzd": 62_000.0, "detour_cost_nzd": 55_000.0},
-            {"project_id": "WZ2", "mode": "night", "duration_slots": 3, "crews_required": 1, "direct_cost_nzd": 70_000.0, "detour_cost_nzd": 18_000.0},
-            {"project_id": "WZ2", "mode": "weekend", "duration_slots": 2, "crews_required": 1, "direct_cost_nzd": 52_000.0, "detour_cost_nzd": 42_000.0},
+            {"project_id": "WZ1", "mode": "night", "duration_slots": 4, "crews_required": 1, "direct_cost_dollar": 85_000.0, "detour_cost_dollar": 20_000.0},
+            {"project_id": "WZ1", "mode": "weekend", "duration_slots": 2, "crews_required": 1, "direct_cost_dollar": 62_000.0, "detour_cost_dollar": 55_000.0},
+            {"project_id": "WZ2", "mode": "night", "duration_slots": 3, "crews_required": 1, "direct_cost_dollar": 70_000.0, "detour_cost_dollar": 18_000.0},
+            {"project_id": "WZ2", "mode": "weekend", "duration_slots": 2, "crews_required": 1, "direct_cost_dollar": 52_000.0, "detour_cost_dollar": 42_000.0},
         ]
     )
     wz = solve_workzone_schedule(modes, conflict_pairs=[("WZ1", "WZ2")], horizon_slots=20)

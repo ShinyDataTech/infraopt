@@ -1,4 +1,4 @@
-source_id,reserve_cost_nzd_ml,var_cost_nzd_ml,max_capacity_ml
+source_id,reserve_cost_dollar_ml,var_cost_dollar_ml,max_capacity_ml
 River,180.0,120.0,120.0
 Bore,320.0,260.0,80.0
 Recycled,450.0,380.0,60.0

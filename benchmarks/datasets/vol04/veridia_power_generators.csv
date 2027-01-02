@@ -1,0 +1,7 @@
+gen_id,bus_id,fuel_type,p_min_mw,p_max_mw,var_cost_dollar_mwh,no_load_cost_dollar_h,startup_cost_dollar,ramp_mw_h,min_up_h,min_down_h,emission_kg_mwh,max_daily_mwh
+HYDRO1,B1,Hydro,15.0,120.0,18.0,120.0,600.0,90.0,1,1,10.0,2400.0
+HYDRO2,B1,Hydro,10.0,80.0,28.0,95.0,500.0,70.0,1,1,12.0,1200.0
+WIND1,B2,Wind,0.0,100.0,4.0,0.0,0.0,100.0,1,1,0.0,2400.0
+SOLAR1,B2,Solar,0.0,60.0,2.0,0.0,0.0,60.0,1,1,0.0,1440.0
+CCGT1,B5,Gas_CCGT,25.0,130.0,98.0,620.0,4200.0,65.0,3,2,380.0,3120.0
+PEAK1,B5,Gas_OCGT,10.0,70.0,165.0,380.0,2400.0,70.0,1,1,560.0,1680.0

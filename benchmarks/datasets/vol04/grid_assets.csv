@@ -1,4 +1,4 @@
-asset_id,fail_prob_per_yr,consequence_cost_nzd,replace_cost_nzd
+asset_id,fail_prob_per_yr,consequence_cost_dollar,replace_cost_dollar
 TX1,0.06,1800000.0,650000.0
 TX2,0.04,1200000.0,480000.0
 FD1,0.09,550000.0,220000.0

@@ -1,0 +1,11 @@
+node_id,node_type,elevation_m,base_demand_m3s,zone_name
+R1,reservoir,138.0,0.0,Clearwater Reservoir
+J1,junction,96.0,0.025,Northridge WTP Outfall
+J2,junction,88.0,0.035,Riverview Junction
+J3,junction,82.0,0.040,Crestview High (DMA-1)
+J4,junction,78.0,0.045,Crestview East (DMA-1)
+J5,junction,74.0,0.055,Civic Spine West (DMA-2)
+J6,junction,68.0,0.050,Civic Plaza (DMA-2)
+J7,junction,62.0,0.035,Midtown Hub (DMA-2)
+J8,junction,56.0,0.040,Harbor North (DMA-3)
+J9,junction,50.0,0.030,Harbor Industrial (DMA-3)

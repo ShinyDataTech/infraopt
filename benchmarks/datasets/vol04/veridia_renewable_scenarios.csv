@@ -1,0 +1,8 @@
+scenario_id,weather_regime,prob,renewable_mw
+S1,Calm_Overcast,0.08,15.0
+S2,Light_Wind_Haze,0.14,42.0
+S3,Moderate_Breeze,0.20,78.0
+S4,Forecast_Median,0.26,112.0
+S5,Strong_Coastal,0.16,148.0
+S6,Clear_Windy_Peak,0.10,175.0
+S7,Gale_High_Solar,0.06,195.0

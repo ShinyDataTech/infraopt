@@ -1,0 +1,11 @@
+trip_id,line_id,start_min,end_min,start_stop,end_stop
+T01,V1,360,395,Southport,Midtown
+T02,V1,375,410,Midtown,Southport
+T03,V1,410,445,Southport,Midtown
+T04,V1,425,460,Midtown,Southport
+T05,V2,365,415,Harbor,Crestview
+T06,V2,430,480,Crestview,Harbor
+T07,V3,380,415,Southport,Harbor
+T08,V3,435,470,Harbor,Southport
+T09,V1,465,500,Midtown,Southport
+T10,V2,495,545,Harbor,Crestview

@@ -1,0 +1,9 @@
+line_id,from_bus,to_bus,length_km,x_pu,limit_mw,status,corridor_name
+LN01,B1,B2,38.0,0.09,150.0,in_service,Clearwater-Northridge
+LN02,B1,B3,46.0,0.11,110.0,in_service,Clearwater-Crestview
+LN03,B2,B4,52.0,0.12,115.0,in_service,Northridge-Civic
+LN04,B3,B4,28.0,0.08,125.0,in_service,Crestview-Civic
+LN05,B3,B5,42.0,0.13,120.0,in_service,Crestview-Eastway
+LN06,B4,B6,34.0,0.09,115.0,in_service,Civic-Harbor
+LN07,B5,B6,31.0,0.08,140.0,in_service,Eastway-Harbor
+LN08,B3,B6,64.0,0.16,110.0,out_of_service,Crestview-Harbor Maint Tie

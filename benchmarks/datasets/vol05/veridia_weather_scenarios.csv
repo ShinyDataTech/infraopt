@@ -1,0 +1,8 @@
+scenario_id,weather_regime,prob,thermal_demand_kwh
+W1,Balmy_Coastal,0.10,140.0
+W2,Mild_Breeze,0.18,210.0
+W3,Typical_Seasonal,0.24,280.0
+W4,Brisk_Overcast,0.20,340.0
+W5,Frosty_Morning,0.14,400.0
+W6,Severe_Cold_Snap,0.09,465.0
+W7,Polar_Outbreak,0.05,520.0

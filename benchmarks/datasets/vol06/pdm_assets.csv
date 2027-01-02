@@ -1,4 +1,4 @@
-asset_id,rul_mean_days,rul_std_days,planned_cost_nzd,failure_cost_nzd,early_loss_nzd_per_day
+asset_id,rul_mean_days,rul_std_days,planned_cost_dollar,failure_cost_dollar,early_loss_dollar_per_day
 PUMP-A,90.0,14.0,18000.0,125000.0,140.0
 TX-B,120.0,20.0,45000.0,310000.0,220.0
 CHIL-C,75.0,12.0,22000.0,140000.0,160.0

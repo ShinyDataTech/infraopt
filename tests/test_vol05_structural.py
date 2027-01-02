@@ -1,20 +1,23 @@
-"""Tests verifying all 12 Volume 5 structural & building systems recipes."""
+"""Tests verifying all 12 core Volume 5 structural & building systems recipes."""
 
 import numpy as np
 import pandas as pd
 
-from infraopt.structural.recipes.cost_carbon_pareto import solve_structural_cost_carbon_pareto
-from infraopt.structural.recipes.envelope_retrofit import solve_envelope_retrofit_portfolio
-from infraopt.structural.recipes.frame_audit import audit_2d_truss
-from infraopt.structural.recipes.heat_pump_storage import solve_heat_pump_storage
-from infraopt.structural.recipes.hvac_mpc import simulate_hvac_mpc
-from infraopt.structural.recipes.rc_beam_nlp import solve_rc_beam_sizing
-from infraopt.structural.recipes.rc_calibration import calibrate_1r1c_zone, simulate_1r1c
-from infraopt.structural.recipes.safe_building_shield import project_safe_hvac_control
-from infraopt.structural.recipes.seismic_retrofit import solve_seismic_retrofit_portfolio
-from infraopt.structural.recipes.steel_catalog_milp import solve_steel_catalog_milp
-from infraopt.structural.recipes.stochastic_weather import solve_stochastic_building_dispatch
-from infraopt.structural.recipes.truss_sizing_lp import solve_truss_sizing_lp
+from infraopt.structural import (
+    audit_2d_truss,
+    calibrate_1r1c_zone,
+    project_safe_hvac_control,
+    simulate_1r1c,
+    simulate_hvac_mpc,
+    solve_envelope_retrofit_portfolio,
+    solve_heat_pump_storage,
+    solve_rc_beam_sizing,
+    solve_seismic_retrofit_portfolio,
+    solve_steel_catalog_milp,
+    solve_stochastic_building_dispatch,
+    solve_structural_cost_carbon_pareto,
+    solve_truss_sizing_lp,
+)
 
 
 def _truss_frames():
@@ -76,11 +79,11 @@ def test_rc_beam_pareto_and_seismic():
 
     bldgs = pd.DataFrame(
         [
-            {"building_id": "BLD1", "nbs_pct": 25.0, "annual_risk_cost_nzd": 190_000.0, "retrofit_cost_nzd": 620_000.0, "deadline_year": 3},
-            {"building_id": "BLD2", "nbs_pct": 30.0, "annual_risk_cost_nzd": 140_000.0, "retrofit_cost_nzd": 480_000.0, "deadline_year": None},
+            {"building_id": "BLD1", "nbs_pct": 25.0, "annual_risk_cost_dollar": 190_000.0, "retrofit_cost_dollar": 620_000.0, "deadline_year": 3},
+            {"building_id": "BLD2", "nbs_pct": 30.0, "annual_risk_cost_dollar": 140_000.0, "retrofit_cost_dollar": 480_000.0, "deadline_year": None},
         ]
     )
-    seis = solve_seismic_retrofit_portfolio(bldgs, annual_budget_nzd=700_000.0, horizon_years=6)
+    seis = solve_seismic_retrofit_portfolio(bldgs, annual_budget_dollar=700_000.0, horizon_years=6)
     assert seis.status.lower() == "optimal"
     assert any(item.building_id == "BLD1" and item.year <= 3 for item in seis.schedule)
 
@@ -110,7 +113,7 @@ def test_thermal_calibration_hvac_mpc_and_hp():
     hp = solve_heat_pump_storage(
         thermal_load_kw=[40.0, 35.0, 60.0, 75.0, 50.0, 35.0],
         base_elec_load_kw=[20.0] * 6,
-        tariff_nzd_kwh=[0.10, 0.10, 0.32, 0.36, 0.15, 0.10],
+        tariff_dollar_kwh=[0.10, 0.10, 0.32, 0.36, 0.15, 0.10],
         cop_profile=[3.0, 3.1, 3.4, 3.6, 3.3, 3.0],
     )
     assert hp.status.lower() == "optimal"
@@ -120,12 +123,12 @@ def test_thermal_calibration_hvac_mpc_and_hp():
 def test_envelope_stochastic_weather_and_shield():
     measures = pd.DataFrame(
         [
-            {"measure_id": "M1", "building_id": "A", "category": "LED", "capex_nzd": 45_000.0, "annual_savings_nzd": 18_000.0, "annual_co2_t_saved": 12.0, "excl_group": None},
-            {"measure_id": "M2", "building_id": "A", "category": "Glazing", "capex_nzd": 140_000.0, "annual_savings_nzd": 26_000.0, "annual_co2_t_saved": 22.0, "excl_group": "A_glaze"},
-            {"measure_id": "M3", "building_id": "A", "category": "Glazing", "capex_nzd": 220_000.0, "annual_savings_nzd": 34_000.0, "annual_co2_t_saved": 34.0, "excl_group": "A_glaze"},
+            {"measure_id": "M1", "building_id": "A", "category": "LED", "capex_dollar": 45_000.0, "annual_savings_dollar": 18_000.0, "annual_co2_t_saved": 12.0, "excl_group": None},
+            {"measure_id": "M2", "building_id": "A", "category": "Glazing", "capex_dollar": 140_000.0, "annual_savings_dollar": 26_000.0, "annual_co2_t_saved": 22.0, "excl_group": "A_glaze"},
+            {"measure_id": "M3", "building_id": "A", "category": "Glazing", "capex_dollar": 220_000.0, "annual_savings_dollar": 34_000.0, "annual_co2_t_saved": 34.0, "excl_group": "A_glaze"},
         ]
     )
-    env = solve_envelope_retrofit_portfolio(measures, capital_budget_nzd=300_000.0)
+    env = solve_envelope_retrofit_portfolio(measures, capital_budget_dollar=300_000.0)
     assert env.status.lower() == "optimal"
     glaze_selected = [m for m in env.selected_measures if m.category == "Glazing"]
     assert len(glaze_selected) <= 1
@@ -139,7 +142,7 @@ def test_envelope_stochastic_weather_and_shield():
     )
     wx = solve_stochastic_building_dispatch(scens)
     assert wx.status.lower() == "optimal"
-    assert wx.vss_savings_nzd >= 0.0
+    assert wx.vss_savings_dollar >= 0.0
 
     sh = project_safe_hvac_control([80.0, 70.0], [10.0, 10.0], [100.0, 100.0], base_load_kw=120.0, switchboard_limit_kw=220.0)
     assert sh.was_modified is True

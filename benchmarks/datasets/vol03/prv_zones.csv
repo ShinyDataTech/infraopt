@@ -1,4 +1,4 @@
-zone_id,base_pressure_m,min_pressure_m,leak_cost_per_m_yr_nzd
+zone_id,base_pressure_m,min_pressure_m,leak_cost_per_m_yr_dollar
 Z1,62.0,30.0,2200.0
 Z2,58.0,28.0,1900.0
 Z3,52.0,26.0,1500.0

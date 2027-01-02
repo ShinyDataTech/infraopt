@@ -1,0 +1,7 @@
+signal_id,intersection_name,distance_m,red_fraction
+S1,Harbor Gate,0.0,0.44
+S2,Market Cross,420.0,0.40
+S3,Civic Plaza,860.0,0.46
+S4,Midtown Hub,1320.0,0.42
+S5,University Ave,1740.0,0.45
+S6,Eastway Junction,2200.0,0.41

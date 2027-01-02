@@ -1,6 +1,6 @@
-duty_id,covered_pieces,paid_hours,cost_nzd
+duty_id,covered_pieces,paid_hours,cost_dollar
 D1,P1|P2,4.5,240.0
 D2,P2|P3,5.0,260.0
 D3,P3|P4,4.5,235.0
 D4,P1|P2|P3,7.0,380.0
-D5,P4,2.5,160.0
+D5,P1|P4,5.5,295.0

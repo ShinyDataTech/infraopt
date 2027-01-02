@@ -1,4 +1,4 @@
-"""Recipe 2.7: Discrete clock-face transit headway setting MILP."""
+"""Recipe 2.7: Discrete clock-face transit headway setting MILP + Pareto & square-root baseline."""
 
 import math
 
@@ -20,9 +20,19 @@ class LineFrequencyPlan(BaseModel):
 class FrequencySettingResult(BaseModel):
     status: str
     total_fleet_used: int
-    total_wait_cost_nzd_h: float
-    total_op_cost_nzd_h: float
+    total_wait_cost_dollar_h: float
+    total_op_cost_dollar_h: float
     plans: list[LineFrequencyPlan]
+
+
+class FleetParetoPoint(BaseModel):
+    max_fleet_size: int
+    status: str
+    fleet_used: int
+    wait_cost_dollar_h: float
+    op_cost_dollar_h: float
+    total_cost_dollar_h: float
+    avg_pax_wait_min: float
 
 
 def solve_transit_frequencies(
@@ -30,7 +40,7 @@ def solve_transit_frequencies(
     candidate_headways_min: list[float] | None = None,
     max_fleet_size: int = 45,
     bus_capacity_pax: int = 65,
-    value_of_wait_nzd_h: float = 22.0,
+    value_of_wait_dollar_h: float = 22.0,
     op_cost_per_bus_h: float = 110.0,
     solver_cfg: SolverConfig | None = None,
 ) -> FrequencySettingResult:
@@ -61,15 +71,15 @@ def solve_transit_frequencies(
             buses = int(math.ceil(cycle_min / h))
             valid_pairs.append((lid, m))
             fleet_req[(lid, m)] = buses
-            wait_cost[(lid, m)] = value_of_wait_nzd_h * hourly_pax * (h / 120.0)
+            wait_cost[(lid, m)] = value_of_wait_dollar_h * hourly_pax * (h / 120.0)
             op_cost[(lid, m)] = op_cost_per_bus_h * buses
 
     if not valid_pairs:
         return FrequencySettingResult(
             status="infeasible_no_valid_headways",
             total_fleet_used=0,
-            total_wait_cost_nzd_h=0.0,
-            total_op_cost_nzd_h=0.0,
+            total_wait_cost_dollar_h=0.0,
+            total_op_cost_dollar_h=0.0,
             plans=[],
         )
 
@@ -95,8 +105,8 @@ def solve_transit_frequencies(
         return FrequencySettingResult(
             status=meta.termination,
             total_fleet_used=0,
-            total_wait_cost_nzd_h=0.0,
-            total_op_cost_nzd_h=0.0,
+            total_wait_cost_dollar_h=0.0,
+            total_op_cost_dollar_h=0.0,
             plans=[],
         )
 
@@ -121,10 +131,93 @@ def solve_transit_frequencies(
                 )
             )
 
+    plans.sort(key=lambda p: p.line_id)
     return FrequencySettingResult(
         status=meta.termination,
         total_fleet_used=tot_fleet,
-        total_wait_cost_nzd_h=round(tot_wait, 2),
-        total_op_cost_nzd_h=round(tot_op, 2),
+        total_wait_cost_dollar_h=round(tot_wait, 2),
+        total_op_cost_dollar_h=round(tot_op, 2),
+        plans=plans,
+    )
+
+
+def sweep_transit_fleet_pareto(
+    lines_df: pd.DataFrame,
+    fleet_sizes: tuple[int, ...] = (28, 32, 36, 40, 45, 50, 56, 62),
+    bus_capacity_pax: int = 65,
+    value_of_wait_dollar_h: float = 22.0,
+    op_cost_per_bus_h: float = 110.0,
+    solver_cfg: SolverConfig | None = None,
+) -> list[FleetParetoPoint]:
+    """Trace the Pareto frontier of transit fleet size vs. passenger wait & operating costs."""
+    tot_pax = float(lines_df["hourly_pax"].astype(float).sum())
+    points: list[FleetParetoPoint] = []
+    for cap in fleet_sizes:
+        res = solve_transit_frequencies(
+            lines_df,
+            max_fleet_size=int(cap),
+            bus_capacity_pax=bus_capacity_pax,
+            value_of_wait_dollar_h=value_of_wait_dollar_h,
+            op_cost_per_bus_h=op_cost_per_bus_h,
+            solver_cfg=solver_cfg,
+        )
+        if res.plans:
+            w_wait = sum(p.avg_wait_min * p.hourly_pax for p in res.plans) / tot_pax
+            points.append(
+                FleetParetoPoint(
+                    max_fleet_size=int(cap),
+                    status=res.status,
+                    fleet_used=res.total_fleet_used,
+                    wait_cost_dollar_h=res.total_wait_cost_dollar_h,
+                    op_cost_dollar_h=res.total_op_cost_dollar_h,
+                    total_cost_dollar_h=round(
+                        res.total_wait_cost_dollar_h + res.total_op_cost_dollar_h, 2
+                    ),
+                    avg_pax_wait_min=round(w_wait, 2),
+                )
+            )
+    return points
+
+
+def square_root_frequency_baseline(
+    lines_df: pd.DataFrame,
+    bus_capacity_pax: int = 65,
+    value_of_wait_dollar_h: float = 22.0,
+    op_cost_per_bus_h: float = 110.0,
+) -> FrequencySettingResult:
+    """Compute Mohring's classic continuous square-root headway rule (rounded up to whole buses)."""
+    plans: list[LineFrequencyPlan] = []
+    tot_fleet = 0
+    tot_wait = 0.0
+    tot_op = 0.0
+    for r in lines_df.itertuples(index=False):
+        cycle_min = float(r.round_trip_min)
+        hourly_pax = float(r.hourly_pax)
+        peak_load = float(r.peak_segment_pax_h)
+        max_h = float(r.max_headway_min)
+        # Continuous optimum h* minimizes v_w * Q * (h/120) + c_b * (T_c / h)
+        h_star = math.sqrt((120.0 * op_cost_per_bus_h * cycle_min) / (value_of_wait_dollar_h * hourly_pax))
+        h_cap = 60.0 * bus_capacity_pax / peak_load if peak_load > 0 else max_h
+        h_use = min(h_star, h_cap, max_h)
+        buses = int(math.ceil(cycle_min / h_use))
+        # Effective headway achieved by those integer buses
+        h_eff = cycle_min / buses
+        tot_fleet += buses
+        tot_wait += value_of_wait_dollar_h * hourly_pax * (h_eff / 120.0)
+        tot_op += op_cost_per_bus_h * buses
+        plans.append(
+            LineFrequencyPlan(
+                line_id=str(r.line_id),
+                headway_min=round(h_eff, 2),
+                buses_required=buses,
+                avg_wait_min=round(h_eff / 2.0, 2),
+                hourly_pax=hourly_pax,
+            )
+        )
+    return FrequencySettingResult(
+        status="continuous_sqrt_baseline",
+        total_fleet_used=tot_fleet,
+        total_wait_cost_dollar_h=round(tot_wait, 2),
+        total_op_cost_dollar_h=round(tot_op, 2),
         plans=plans,
     )

@@ -1,4 +1,4 @@
-"""Tests verifying all 12 Volume 6 lifecycle asset management & AI governance recipes."""
+"""Tests verifying all 12 core Volume 6 lifecycle asset management & AI governance recipes."""
 
 import json
 
@@ -27,8 +27,8 @@ from infraopt.lifecycle.recipes.weibull_survival import fit_weibull_right_censor
 def test_asset_audit_weibull_and_markov():
     reg = pd.DataFrame(
         [
-            {"asset_id": "A1", "sector": "water", "install_year": 1975, "expected_life_yr": 55, "replacement_cost_nzd": 1_000_000.0, "condition_state": 5, "cof_score": 4.8},
-            {"asset_id": "A2", "sector": "power", "install_year": 2015, "expected_life_yr": 45, "replacement_cost_nzd": 500_000.0, "condition_state": 2, "cof_score": 3.0},
+            {"asset_id": "A1", "sector": "water", "install_year": 1975, "expected_life_yr": 55, "replacement_cost_dollar": 1_000_000.0, "condition_state": 5, "cof_score": 4.8},
+            {"asset_id": "A2", "sector": "power", "install_year": 2015, "expected_life_yr": 45, "replacement_cost_dollar": 500_000.0, "condition_state": 2, "cof_score": 3.0},
         ]
     )
     rep = audit_and_score_asset_register(reg, current_year=2026)
@@ -56,45 +56,45 @@ def test_asset_audit_weibull_and_markov():
     mk = project_markov_and_voi(
         initial_state_probs=[0.0, 0.5, 0.0, 0.5, 0.0],
         transition_matrix=P,
-        state_annual_costs_nzd=[100.0, 500.0, 2000.0, 8000.0, 25000.0],
-        action_costs_nzd={
+        state_annual_costs_dollar=[100.0, 500.0, 2000.0, 8000.0, 25000.0],
+        action_costs_dollar={
             "defer": [0.0, 500.0, 2000.0, 15000.0, 40000.0],
             "renew": [8000.0, 8000.0, 8000.0, 8000.0, 8000.0],
         },
-        inspection_cost_nzd=1500.0,
+        inspection_cost_dollar=1500.0,
         horizon_years=5,
     )
-    assert mk.value_of_information_nzd > 0.0
+    assert mk.value_of_information_dollar > 0.0
     assert mk.inspection_recommended is True
 
 
 def test_cross_sector_dig_once_and_pdm_spares():
     projs = pd.DataFrame(
         [
-            {"project_id": "R1", "sector": "transport", "capex_nzd": 500_000.0, "annual_risk_cost_nzd": 150_000.0, "deadline_year": None},
-            {"project_id": "W1", "sector": "water", "capex_nzd": 600_000.0, "annual_risk_cost_nzd": 240_000.0, "deadline_year": 2},
-            {"project_id": "P1", "sector": "power", "capex_nzd": 450_000.0, "annual_risk_cost_nzd": 180_000.0, "deadline_year": None},
+            {"project_id": "R1", "sector": "transport", "capex_dollar": 500_000.0, "annual_risk_cost_dollar": 150_000.0, "deadline_year": None},
+            {"project_id": "W1", "sector": "water", "capex_dollar": 600_000.0, "annual_risk_cost_dollar": 240_000.0, "deadline_year": 2},
+            {"project_id": "P1", "sector": "power", "capex_dollar": 450_000.0, "annual_risk_cost_dollar": 180_000.0, "deadline_year": None},
         ]
     )
-    cs = solve_cross_sector_capital_allocation(projs, annual_budget_nzd=700_000.0, horizon_years=5)
+    cs = solve_cross_sector_capital_allocation(projs, annual_budget_dollar=700_000.0, horizon_years=5)
     assert cs.status.lower() == "optimal"
     assert any(item.project_id == "W1" and item.year <= 2 for item in cs.schedule)
 
     do_df = pd.DataFrame(
         [
-            {"project_id": "W1", "corridor_id": "MainSt", "sector": "water", "direct_cost_nzd": 200_000.0, "annual_risk_cost_nzd": 90_000.0},
-            {"project_id": "R1", "corridor_id": "MainSt", "sector": "transport", "direct_cost_nzd": 150_000.0, "annual_risk_cost_nzd": 70_000.0},
+            {"project_id": "W1", "corridor_id": "Harbor_Blvd", "sector": "water", "direct_cost_dollar": 200_000.0, "annual_risk_cost_dollar": 90_000.0},
+            {"project_id": "R1", "corridor_id": "Harbor_Blvd", "sector": "transport", "direct_cost_dollar": 150_000.0, "annual_risk_cost_dollar": 70_000.0},
         ]
     )
-    dig = solve_dig_once_bundling(do_df, {"MainSt": 80_000.0}, annual_budget_nzd=500_000.0, horizon_years=4)
+    dig = solve_dig_once_bundling(do_df, {"Harbor_Blvd": 80_000.0}, annual_budget_dollar=500_000.0, horizon_years=4)
     assert dig.status.lower() == "optimal"
-    assert dig.mobilization_savings_nzd == pytest.approx(80_000.0)
+    assert dig.mobilization_savings_dollar == pytest.approx(80_000.0)
 
     assets = pd.DataFrame(
-        [{"asset_id": "PUMP-A", "rul_mean_days": 90.0, "rul_std_days": 14.0, "planned_cost_nzd": 18_000.0, "failure_cost_nzd": 125_000.0, "early_loss_nzd_per_day": 140.0}]
+        [{"asset_id": "PUMP-A", "rul_mean_days": 90.0, "rul_std_days": 14.0, "planned_cost_dollar": 18_000.0, "failure_cost_dollar": 125_000.0, "early_loss_dollar_per_day": 140.0}]
     )
     skus = pd.DataFrame(
-        [{"sku_id": "BRG-6208", "annual_failure_rate": 2.4, "lead_time_days": 45.0, "holding_cost_nzd_yr": 650.0, "stockout_penalty_nzd": 18_000.0}]
+        [{"sku_id": "BRG-6208", "annual_failure_rate": 2.4, "lead_time_days": 45.0, "holding_cost_dollar_yr": 650.0, "stockout_penalty_dollar": 18_000.0}]
     )
     pdm = solve_pdm_and_spares(assets, skus)
     assert pdm.status == "optimal"
@@ -129,20 +129,20 @@ def test_surrogate_warm_start_and_drift():
 def test_equity_pareto_brief_and_manifest():
     projs = pd.DataFrame(
         [
-            {"project_id": f"P{i}", "cost_nzd": 200_000.0 + 100_000.0 * i, "lifecycle_carbon_tco2e": 350.0 - 30.0 * i, "equity_resilience_score": 40.0 + 10.0 * i}
+            {"project_id": f"P{i}", "cost_dollar": 200_000.0 + 100_000.0 * i, "lifecycle_carbon_tco2e": 350.0 - 30.0 * i, "equity_resilience_score": 40.0 + 10.0 * i}
             for i in range(6)
         ]
     )
-    res = solve_cost_carbon_equity_pareto(projs, max_budget_nzd=1_800_000.0, pop_size=30, n_gen=15, seed=42)
+    res = solve_cost_carbon_equity_pareto(projs, max_budget_dollar=1_800_000.0, pop_size=30, n_gen=15, seed=42)
     assert res.status == "optimal_pareto"
     assert res.pareto_count >= 1
-    assert res.knee_point.total_cost_nzd <= 1_800_000.1
+    assert res.knee_point.total_cost_dollar <= 1_800_000.1
 
     bad_policy = PolicyRequest(
         scenario_name="Over-constrained",
-        annual_budget_nzd=1_000_000.0,
+        annual_budget_dollar=1_000_000.0,
         min_sector_shares={"water": 0.6, "power": 0.5},
-        mandatory_projects_cost_nzd=1_200_000.0,
+        mandatory_projects_cost_dollar=1_200_000.0,
     )
     audit = audit_policy_and_build_brief(bad_policy, "infeasible", 0.0, 0.0, [])
     assert audit.is_valid_pre_solve is False
@@ -156,8 +156,8 @@ def test_equity_pareto_brief_and_manifest():
         solver_backend="highs",
         solver_status="optimal",
         feasibility_audit_passed=True,
-        summary_kpis={"total_spend_nzd": 100.0},
-        reviewer_name="Jane Doe",
+        summary_kpis={"total_spend_dollar": 100.0},
+        reviewer_name="Claire Sterling",
         decision="approved",
     )
     assert manifest.input_sha256 == compute_bytes_sha256(payload)

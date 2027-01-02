@@ -1,4 +1,4 @@
-gen_id,bus_id,p_min_mw,p_max_mw,var_cost_nzd_mwh,no_load_cost_nzd_h,startup_cost_nzd,ramp_mw_h
+gen_id,bus_id,p_min_mw,p_max_mw,var_cost_dollar_mwh,no_load_cost_dollar_h,startup_cost_dollar,ramp_mw_h
 HYDRO,B1,10.0,120.0,18.0,120.0,800.0,80.0
 WIND,B2,0.0,80.0,5.0,0.0,0.0,80.0
 GAS,B3,15.0,140.0,135.0,450.0,3200.0,70.0

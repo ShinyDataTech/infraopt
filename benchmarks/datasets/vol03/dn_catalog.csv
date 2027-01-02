@@ -1,6 +1,5 @@
-dn_label,diameter_m,hazen_c,annual_cost_per_m_nzd
+dn_label,diameter_m,hazen_c,annual_cost_per_m_dollar
 DN150,0.14,135.0,32.0
 DN200,0.19,135.0,45.0
 DN250,0.24,135.0,62.0
 DN300,0.29,135.0,84.0
-DN400,0.38,135.0,128.0

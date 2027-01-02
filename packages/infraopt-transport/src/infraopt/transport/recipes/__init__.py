@@ -1,72 +1,173 @@
 """Volume 2 transportation and mobility optimization recipes."""
 
 from infraopt.transport.recipes.corridor_mrr import (
+    BundlingComparisonResult,
     CorridorMRRResult,
+    MRRBudgetSweepPoint,
     MRRPlanItem,
+    compare_bundled_vs_unbundled_mrr,
     solve_corridor_mrr,
+    sweep_mrr_budget,
 )
-from infraopt.transport.recipes.crew_rostering import CrewRosterResult, solve_crew_set_cover
-from infraopt.transport.recipes.cvrptw import CVRPTWResult, RouteStop, VehicleRoute, solve_cvrptw
-from infraopt.transport.recipes.maxband import MaxbandResult, solve_maxband_corridor
-from infraopt.transport.recipes.od_skim import ODSkimReport, build_road_graph, validate_and_skim_od
+from infraopt.transport.recipes.crew_rostering import (
+    CrewRosterResult,
+    IntegratedCrewBlockResult,
+    VehicleBlock,
+    solve_crew_set_cover,
+    solve_vehicle_blocking_and_crew,
+)
+from infraopt.transport.recipes.cvrptw import (
+    CVRPTWResult,
+    EVFleetResult,
+    EVRouteSummary,
+    RouteStop,
+    VehicleRoute,
+    solve_cvrptw,
+    solve_ev_vrptw,
+)
+from infraopt.transport.recipes.maxband import (
+    MaxbandResult,
+    MaxbandSweepPoint,
+    solve_maxband_corridor,
+    sweep_maxband_cycle_speed,
+)
+from infraopt.transport.recipes.od_skim import (
+    DualPathResult,
+    GravityODResult,
+    ODSkimReport,
+    build_road_graph,
+    estimate_gravity_od_matrix,
+    solve_turn_penalty_dual_graph,
+    validate_and_skim_od,
+)
 from infraopt.transport.recipes.pricing_and_dndp import (
+    CordonTollPoint,
+    CordonTollResult,
+    DNDPPortfolioResult,
     TollResult,
     UpgradeCandidateResult,
     compute_first_best_tolls,
+    evaluate_cordon_toll,
     screen_capacity_upgrades,
+    solve_budgeted_dndp_portfolio,
 )
 from infraopt.transport.recipes.safe_ramp_metering import (
+    CorridorStepRecord,
     RampShieldResult,
+    ShieldedEpisodeResult,
     project_safe_ramp_metering,
+    simulate_shielded_corridor_episode,
 )
-from infraopt.transport.recipes.signal_mpc import SignalMPCResult, solve_intersection_mpc_step
+from infraopt.transport.recipes.signal_mpc import (
+    MPCSimulationResult,
+    MPCSimulationStep,
+    SignalMPCResult,
+    simulate_intersection_mpc_horizon,
+    solve_intersection_mpc_step,
+)
 from infraopt.transport.recipes.stochastic_drt import (
+    CVaRDRTResult,
     StochasticDRTResult,
+    solve_cvar_drt_fleet,
     solve_stochastic_drt_fleet,
+    sweep_drt_risk_frontier,
 )
-from infraopt.transport.recipes.traffic_assignment import AssignmentResult, solve_traffic_assignment
+from infraopt.transport.recipes.traffic_assignment import (
+    AssignmentResult,
+    BraessDemoResult,
+    DemandSweepPoint,
+    demo_braess_paradox,
+    run_demand_sensitivity_poa,
+    solve_traffic_assignment,
+)
 from infraopt.transport.recipes.transit_frequency import (
+    FleetParetoPoint,
     FrequencySettingResult,
     LineFrequencyPlan,
     solve_transit_frequencies,
+    square_root_frequency_baseline,
+    sweep_transit_fleet_pareto,
 )
 from infraopt.transport.recipes.workzone_scheduler import (
     ScheduledWorkZone,
+    WorkZoneDetourParetoPoint,
+    WorkZoneDisruptionImpact,
     WorkZoneScheduleResult,
+    evaluate_workzone_rerouting_impact,
     solve_workzone_schedule,
 )
 
 __all__ = [
     "AssignmentResult",
+    "BraessDemoResult",
+    "BundlingComparisonResult",
     "CVRPTWResult",
+    "CVaRDRTResult",
+    "CordonTollPoint",
+    "CordonTollResult",
     "CorridorMRRResult",
+    "CorridorStepRecord",
     "CrewRosterResult",
+    "DNDPPortfolioResult",
+    "DemandSweepPoint",
+    "DualPathResult",
+    "EVFleetResult",
+    "EVRouteSummary",
+    "FleetParetoPoint",
     "FrequencySettingResult",
+    "GravityODResult",
+    "IntegratedCrewBlockResult",
     "LineFrequencyPlan",
+    "MPCSimulationResult",
+    "MPCSimulationStep",
+    "MRRBudgetSweepPoint",
     "MRRPlanItem",
     "MaxbandResult",
+    "MaxbandSweepPoint",
     "ODSkimReport",
     "RampShieldResult",
     "RouteStop",
     "ScheduledWorkZone",
+    "ShieldedEpisodeResult",
     "SignalMPCResult",
     "StochasticDRTResult",
     "TollResult",
     "UpgradeCandidateResult",
+    "VehicleBlock",
     "VehicleRoute",
+    "WorkZoneDetourParetoPoint",
+    "WorkZoneDisruptionImpact",
     "WorkZoneScheduleResult",
     "build_road_graph",
+    "compare_bundled_vs_unbundled_mrr",
     "compute_first_best_tolls",
+    "demo_braess_paradox",
+    "estimate_gravity_od_matrix",
+    "evaluate_cordon_toll",
+    "evaluate_workzone_rerouting_impact",
     "project_safe_ramp_metering",
+    "run_demand_sensitivity_poa",
     "screen_capacity_upgrades",
+    "simulate_intersection_mpc_horizon",
+    "simulate_shielded_corridor_episode",
+    "solve_budgeted_dndp_portfolio",
     "solve_corridor_mrr",
     "solve_crew_set_cover",
+    "solve_cvar_drt_fleet",
     "solve_cvrptw",
+    "solve_ev_vrptw",
     "solve_intersection_mpc_step",
     "solve_maxband_corridor",
     "solve_stochastic_drt_fleet",
     "solve_traffic_assignment",
     "solve_transit_frequencies",
+    "solve_turn_penalty_dual_graph",
+    "solve_vehicle_blocking_and_crew",
     "solve_workzone_schedule",
+    "square_root_frequency_baseline",
+    "sweep_drt_risk_frontier",
+    "sweep_maxband_cycle_speed",
+    "sweep_mrr_budget",
+    "sweep_transit_fleet_pareto",
     "validate_and_skim_od",
 ]

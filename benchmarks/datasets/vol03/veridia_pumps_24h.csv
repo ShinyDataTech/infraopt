@@ -1,0 +1,4 @@
+pump_id,pump_name,flow_m3h,power_kw
+PMP1,Eastway Lead Pump,110.0,44.0
+PMP2,Eastway Lag Pump,110.0,46.0
+PMP3,Eastway Peak Booster,90.0,38.0

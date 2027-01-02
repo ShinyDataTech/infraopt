@@ -1,0 +1,16 @@
+measure_id,building_id,category,description,capex_dollar,annual_savings_dollar,annual_co2_t_saved,excl_group
+MS01,Civic Hall,LED,Smart LED lighting & daylight sensors,48000.0,19500.0,13.5,
+MS02,Civic Hall,Glazing,Double-glazed low-E window retrofit,145000.0,27000.0,22.5,CH_glaze
+MS03,Civic Hall,Glazing,Triple-glazed acoustic curtain wall,235000.0,36500.0,36.0,CH_glaze
+MS04,Civic Hall,Roof_Insul,R-6.0 rigid roof insulation upgrade,88000.0,21000.0,18.0,
+MS05,Northridge Library,LED,Reading room LED + occupancy control,36000.0,14800.0,10.2,
+MS06,Northridge Library,Wall_Insul,External wall cavity insulation,112000.0,26500.0,29.5,NL_wall
+MS07,Northridge Library,Wall_Insul,Deep EIFS exterior thermal wrap,178000.0,35000.0,41.0,NL_wall
+MS08,Northridge Library,SolarPV,120 kW rooftop solar PV array,168000.0,44000.0,42.0,
+MS09,Harbor Clinic,HeatPump,Air-to-water heat pump boiler swap,155000.0,39500.0,48.0,HC_hvac
+MS10,Harbor Clinic,HeatPump,Hybrid ground-source heat pump plant,260000.0,58000.0,68.0,HC_hvac
+MS11,Harbor Clinic,Glazing,Coastal double-glazing retrofit,128000.0,24000.0,20.0,
+MS12,Harbor Clinic,Controls,BMS zone scheduling & economizer,42000.0,17500.0,14.5,
+MS13,Crestview Annex,Insulation,Roof + underfloor thermal package,96000.0,24800.0,26.0,
+MS14,Crestview Annex,SolarPV,85 kW rooftop PV + inverter,122000.0,31500.0,30.5,
+MS15,Crestview Annex,LED,Full corridor & bay LED retrofit,32000.0,12600.0,8.8,

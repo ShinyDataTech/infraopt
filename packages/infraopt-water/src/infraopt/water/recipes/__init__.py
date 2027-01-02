@@ -1,62 +1,143 @@
 """Volume 3 water and wastewater systems optimization recipes."""
 
 from infraopt.water.recipes.detention_sizing import (
+    DetentionCapParetoPoint,
     DetentionSizingResult,
+    MultiStormDetentionPoint,
+    MultiStormDetentionResult,
     solve_detention_basin_sizing,
+    solve_multi_storm_detention,
+    sweep_outflow_cap_pareto,
 )
 from infraopt.water.recipes.main_renewal import (
     MainRenewalResult,
+    RenewalBudgetPoint,
     RenewalPlanItem,
     solve_water_main_renewal,
+    sweep_renewal_budget_frontier,
 )
-from infraopt.water.recipes.network_audit import WaterAuditReport, audit_water_network
+from infraopt.water.recipes.network_audit import (
+    ElevationProfileItem,
+    HydraulicProfileReport,
+    PipeHydraulicItem,
+    WaterAuditReport,
+    audit_water_network,
+    compute_hydraulic_profile,
+)
 from infraopt.water.recipes.pipe_sizing_milp import (
+    ContinuousPipeItem,
+    ContinuousPipeResult,
     DiscretePipeSizingResult,
+    HeadLossParetoPoint,
     PipeSelection,
+    solve_continuous_pipe_sizing,
     solve_discrete_pipe_sizing,
+    sweep_pipe_headloss_pareto,
 )
-from infraopt.water.recipes.prv_placement import PRVPlacementResult, solve_prv_placement
+from infraopt.water.recipes.prv_placement import (
+    PRVBudgetPoint,
+    PRVPlacementResult,
+    solve_prv_placement,
+    sweep_prv_leakage_curve,
+)
 from infraopt.water.recipes.pump_scheduling_tou import (
     PumpScheduleResult,
+    PumpTariffComparisonResult,
+    StartupPenaltyPoint,
+    compare_flat_vs_tou_pumping,
     solve_fixed_pump_tou_schedule,
 )
 from infraopt.water.recipes.safe_pressure_shield import (
     PressureShieldResult,
+    WaterShieldEpisodeResult,
+    WaterShieldStepRecord,
     project_safe_pump_flows,
+    simulate_pressure_shield_episode,
 )
 from infraopt.water.recipes.sensor_placement import (
+    SensorBudgetCurvePoint,
     SensorPlacementResult,
     solve_sensor_placement_mclp,
+    sweep_sensor_budget_curve,
 )
 from infraopt.water.recipes.stochastic_supply import (
+    CVaRSupplyResult,
     StochasticSupplyResult,
+    solve_cvar_water_supply,
     solve_stochastic_water_supply,
+    sweep_supply_risk_frontier,
 )
-from infraopt.water.recipes.tank_mpc import TankMPCResult, simulate_tank_mpc, solve_tank_mpc_step
-from infraopt.water.recipes.vsd_peak_shaving import VSDDispatchResult, solve_vsd_peak_shaving
-from infraopt.water.recipes.wwtp_energy import WWTPEnergyResult, solve_wwtp_energy_dispatch
+from infraopt.water.recipes.tank_mpc import (
+    TankMPCComparisonResult,
+    TankMPCResult,
+    compare_tank_mpc_vs_rule_based,
+    simulate_tank_mpc,
+    solve_tank_mpc_step,
+)
+from infraopt.water.recipes.vsd_peak_shaving import (
+    DemandChargeSweepPoint,
+    VSDDispatchResult,
+    solve_vsd_peak_shaving,
+    sweep_vsd_demand_charge,
+)
+from infraopt.water.recipes.wwtp_energy import (
+    BiogasStorageSweepPoint,
+    WWTPBiogasComparison,
+    WWTPEnergyResult,
+    compare_wwtp_with_and_without_chp,
+    solve_wwtp_energy_dispatch,
+)
 
 __all__ = [
+    "BiogasStorageSweepPoint",
+    "CVaRSupplyResult",
+    "ContinuousPipeItem",
+    "ContinuousPipeResult",
+    "DemandChargeSweepPoint",
+    "DetentionCapParetoPoint",
     "DetentionSizingResult",
     "DiscretePipeSizingResult",
+    "ElevationProfileItem",
+    "HeadLossParetoPoint",
+    "HydraulicProfileReport",
     "MainRenewalResult",
+    "MultiStormDetentionPoint",
+    "MultiStormDetentionResult",
+    "PRVBudgetPoint",
     "PRVPlacementResult",
+    "PipeHydraulicItem",
     "PipeSelection",
     "PressureShieldResult",
     "PumpScheduleResult",
+    "PumpTariffComparisonResult",
+    "RenewalBudgetPoint",
     "RenewalPlanItem",
+    "SensorBudgetCurvePoint",
     "SensorPlacementResult",
+    "StartupPenaltyPoint",
     "StochasticSupplyResult",
+    "TankMPCComparisonResult",
     "TankMPCResult",
     "VSDDispatchResult",
+    "WWTPBiogasComparison",
     "WWTPEnergyResult",
     "WaterAuditReport",
+    "WaterShieldEpisodeResult",
+    "WaterShieldStepRecord",
     "audit_water_network",
+    "compare_flat_vs_tou_pumping",
+    "compare_tank_mpc_vs_rule_based",
+    "compare_wwtp_with_and_without_chp",
+    "compute_hydraulic_profile",
     "project_safe_pump_flows",
+    "simulate_pressure_shield_episode",
     "simulate_tank_mpc",
+    "solve_continuous_pipe_sizing",
+    "solve_cvar_water_supply",
     "solve_detention_basin_sizing",
     "solve_discrete_pipe_sizing",
     "solve_fixed_pump_tou_schedule",
+    "solve_multi_storm_detention",
     "solve_prv_placement",
     "solve_sensor_placement_mclp",
     "solve_stochastic_water_supply",
@@ -64,4 +145,11 @@ __all__ = [
     "solve_vsd_peak_shaving",
     "solve_water_main_renewal",
     "solve_wwtp_energy_dispatch",
+    "sweep_outflow_cap_pareto",
+    "sweep_pipe_headloss_pareto",
+    "sweep_prv_leakage_curve",
+    "sweep_renewal_budget_frontier",
+    "sweep_sensor_budget_curve",
+    "sweep_supply_risk_frontier",
+    "sweep_vsd_demand_charge",
 ]

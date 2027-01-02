@@ -1,0 +1,7 @@
+zone_id,zone_name,base_pressure_m,min_pressure_m,leak_cost_per_m_yr_dollar
+Z1,Crestview High,54.0,28.0,1850.0
+Z2,Crestview East,62.0,30.0,2400.0
+Z3,Civic Spine West,66.0,32.0,2850.0
+Z4,Civic Plaza,71.0,32.0,3200.0
+Z5,Harbor North,75.0,30.0,2950.0
+Z6,Harbor Industrial,79.0,32.0,3100.0

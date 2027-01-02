@@ -1,0 +1,17 @@
+project_id,sector,corridor_id,capex_dollar,annual_risk_cost_dollar,deadline_year
+PRJ-R1,transport,Harbor_Blvd,720000.0,210000.0,
+PRJ-R2,transport,Civic_Spine,950000.0,320000.0,3.0
+PRJ-R3,transport,Northridge_Ave,480000.0,130000.0,
+PRJ-R4,transport,Westring_Rd,390000.0,95000.0,
+PRJ-W1,water,Harbor_Blvd,840000.0,340000.0,2.0
+PRJ-W2,water,Civic_Spine,610000.0,225000.0,4.0
+PRJ-W3,water,Northridge_Ave,520000.0,165000.0,
+PRJ-W4,water,Westring_Rd,430000.0,115000.0,
+PRJ-P1,power,Harbor_Blvd,920000.0,375000.0,3.0
+PRJ-P2,power,Civic_Spine,680000.0,245000.0,5.0
+PRJ-P3,power,Northridge_Ave,540000.0,170000.0,
+PRJ-P4,power,Westring_Rd,410000.0,110000.0,
+PRJ-B1,building,Civic_Spine,760000.0,260000.0,4.0
+PRJ-B2,building,Harbor_Blvd,630000.0,190000.0,
+PRJ-B3,building,Northridge_Ave,490000.0,140000.0,
+PRJ-B4,building,Westring_Rd,350000.0,88000.0,

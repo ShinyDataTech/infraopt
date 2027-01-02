@@ -1,0 +1,17 @@
+link_id,from_node,to_node,length_km,free_speed_kmh,capacity_vph,corridor
+L01,N1,N2,2.8,70.0,1400.0,Northbay_M1
+L02,N2,N3,3.2,80.0,1800.0,Northbay_M1
+L03,N3,N4,2.6,80.0,1800.0,Northbay_M1
+L04,N4,N5,2.4,70.0,1500.0,Northbay_M1
+L05,N1,N6,2.2,50.0,900.0,Civic_Spine
+L06,N6,N7,2.0,50.0,850.0,Civic_Spine
+L07,N7,N8,2.1,50.0,850.0,Civic_Spine
+L08,N8,N5,2.3,50.0,900.0,Civic_Spine
+L09,N2,N6,1.6,50.0,800.0,Cross_Connector
+L10,N3,N7,1.4,45.0,700.0,Riverview_Bridge
+L11,N7,N3,1.4,45.0,700.0,Riverview_Bridge
+L12,N4,N8,1.7,50.0,800.0,Eastway_Link
+L13,N6,N9,2.5,60.0,1000.0,Westring_Bypass
+L14,N9,N10,3.0,70.0,1200.0,Westring_Bypass
+L15,N10,N8,2.4,60.0,1000.0,Westring_Bypass
+L16,N10,N5,2.9,65.0,1100.0,Southport_Arc

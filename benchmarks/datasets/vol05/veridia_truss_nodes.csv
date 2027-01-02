@@ -1,0 +1,10 @@
+node_id,x_m,y_m,fix_x,fix_y,fx_kn,fy_kn
+N1,0.0,0.0,true,true,0.0,0.0
+N2,4.0,0.0,false,false,0.0,-55.0
+N3,8.0,0.0,false,false,0.0,-75.0
+N4,12.0,0.0,false,false,0.0,-55.0
+N5,16.0,0.0,false,true,0.0,0.0
+N6,2.0,3.2,false,false,18.0,-30.0
+N7,6.0,3.2,false,false,0.0,-30.0
+N8,10.0,3.2,false,false,0.0,-30.0
+N9,14.0,3.2,false,false,0.0,-30.0

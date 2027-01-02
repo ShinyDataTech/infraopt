@@ -7,16 +7,16 @@ Open-source Python `uv` monorepo implementing all **6 volumes** of the **Enginee
 | Component | Volume / Role | Highlights |
 | :--- | :--- | :--- |
 | [`packages/infraopt-core`](packages/infraopt-core) | **Volume 1** — Optimization Recipes in Python | Chapters 1–14: Pydantic/Pandera schemas, SI unit normalization & conditioning audits, solver router, LP/MILP/PWL/NLP/SOCP/MPC/DP/Pareto/CVaR/Surrogate/QP Safety Shield/Tornado/Feasibility Audit |
-| [`packages/infraopt-transport`](packages/infraopt-transport) | **Volume 2** — Transportation & Mobility | OD skim, UE/SO, tolls, MAXBAND, Signal MPC, OR-Tools CVRPTW, transit, crew, MR&R, work zones, DRT |
-| [`packages/infraopt-water`](packages/infraopt-water) | **Volume 3** — Water & Wastewater Systems | Network audit, DN sizing, PRVs, ToU/VSD pumps, tank MPC, MCLP, detention, WWTP, renewal |
-| [`packages/infraopt-power`](packages/infraopt-power) | **Volume 4** — Power & Renewable Energy | Grid audit, ED, DC-OPF LMPs, UC, BESS, EV depot, microgrid MPC, capacity/TEP, renewal |
-| [`packages/infraopt-structural`](packages/infraopt-structural) | **Volume 5** — Structural & Building Systems | Maxwell audit, truss LP, steel MILP, RC NLP, Pareto, seismic, 1R1C, HVAC MPC, retrofit |
-| [`packages/infraopt-lifecycle`](packages/infraopt-lifecycle) | **Volume 6** — Lifecycle Asset Management & AI | ISO 55000, Weibull survival, Markov VoI, Dig-Once, PdM/spares, GPR surrogates, drift, 3D Pareto, SHA-256 governance manifests |
-| [`apps/streamlit-infrastructure-studio`](apps/streamlit-infrastructure-studio) | **Unified Workbench UI** | Thin multi-page Streamlit Studio (zero solver imports enforced by AST guard) with baseline-vs-scenario deltas, Plotly visuals, and JSON + Excel exports |
+| [`packages/infraopt-transport`](packages/infraopt-transport) | **Volume 2** — Transportation & Mobility | 24 recipes (`2.1–2.12b`): dual turn graphs & gravity OD, UE/SO & Braess, cordon tolls & DNDP, MAXBAND, Signal MPC, EV-CVRPTW, transit Pareto, blocking+crew, bundled MR&R, work zones, CVaR DRT, safe RL ramp shield |
+| [`packages/infraopt-water`](packages/infraopt-water) | **Volume 3** — Water & Wastewater Systems | 24 recipes (`3.1–3.12b`): network audit & HGL profile, DN sizing & NLP, PRV & FAVAD, ToU/VSD pumping, tank MPC, MCLP & N-1 sensors, multi-storm detention, WWTP biogas CHP, main renewal, CVaR drought supply, safe RL pressure shield |
+| [`packages/infraopt-power`](packages/infraopt-power) | **Volume 4** — Power & Renewable Energy | 24 recipes (`4.1–4.12b`): grid audit & pu profile, piecewise ED, DC-OPF & N-1 LMPs, UC/hydro/uplift, BESS sweeps, smart EV depot, microgrid MPC, decarbonization frontier, TEP Big-M, grid renewal vs. greedy, CVaR dispatch, safe RL inverter shield |
+| [`packages/infraopt-structural`](packages/infraopt-structural) | **Volume 5** — Structural & Building Systems | 24 recipes (`5.1–5.12b`): Maxwell audit & DSM, truss LP & sweeps, steel buckling MILP, RC beam NLP/SCM, NSGA-II cost-carbon archetypes, seismic vs. greedy, 1R1C holdout, HVAC MPC, HP buffer tank, envelope MILP, CVaR weather, safe RL HVAC shield |
+| [`packages/infraopt-lifecycle`](packages/infraopt-lifecycle) | **Volume 6** — Lifecycle Asset Management & AI | 24 recipes (`6.1–6.12b`): ISO 55000 audit & backlog, Weibull censoring bias, Markov VoI, cross-sector capital & equity floors, Dig-Once vs. siloed, PdM/spares sweeps, GPR vs. random, ML warm-start MILP, 4-regime drift ROC, 3D equity Pareto, grounding guard, SHA-256 release gate |
+| [`apps/streamlit-infrastructure-studio`](apps/streamlit-infrastructure-studio) | **Unified Workbench UI** | 12-page thin Streamlit Studio (**146 recipes total**, zero solver imports enforced by AST guard), unified VRIA Dollar (`$`) datasets, baseline-vs-scenario deltas, Plotly visuals, and JSON + Excel exports |
 
 Additional workspace directories:
-- `benchmarks/datasets/` — Curated deterministic CSV/JSON fixtures (`vol01`–`vol06`)
-- `tests/` — Automated `pytest` verification suite and Streamlit `AppTest` + AST architecture guard
+- `benchmarks/datasets/` — Curated deterministic synthetic Veridia Bay (`veridia_*.csv`) fixtures (`vol01`–`vol06`, standardized in Dollar `$`)
+- `tests/` — Automated `pytest` verification suite (**140 tests**) and Streamlit `AppTest` + AST architecture guard
 - `.github/workflows/ci.yml` — GitHub Actions CI (`ruff check .` + `pytest -v`)
 - `Dockerfile` — Production container serving Streamlit on port `8501`
 

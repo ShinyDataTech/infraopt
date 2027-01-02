@@ -29,11 +29,11 @@ st.caption(
 st.subheader("Series Architecture & Package Status")
 volumes = [
     ("Volume 1", "infraopt-core", "Ch 1–14: Portfolios, SI units, solver benchmark, LP/duals, MCF/max-flow, MILP/UC, PWL/tiered, NLP/SOCP, MPC/DP, Pareto/TOPSIS, CVaR/EVPI, GPR+Shield, Tornado, Feasibility Audit", "01_vol01_foundations"),
-    ("Volume 2", "infraopt-transport", "OD skim, UE/SO, tolls, MAXBAND, Signal MPC, CVRPTW, transit, crew, MR&R, work zones, DRT", "02_vol02_transport"),
-    ("Volume 3", "infraopt-water", "Network audit, DN sizing, PRVs, ToU/VSD pumps, tank MPC, MCLP, detention, WWTP, renewal", "03_vol03_water"),
-    ("Volume 4", "infraopt-power", "Grid audit, ED, DC-OPF LMPs, UC, BESS, EV depot, microgrid MPC, capacity/TEP, renewal", "04_vol04_power"),
-    ("Volume 5", "infraopt-structural", "Maxwell audit, truss LP, steel MILP, RC NLP, Pareto, seismic, 1R1C, HVAC MPC, retrofit", "05_vol05_structural"),
-    ("Volume 6", "infraopt-lifecycle", "ISO 55000, Weibull, Markov VoI, Dig-Once, PdM/spares, GPR, warm start, drift, 3D Pareto, manifest", "06–12_vol06_*"),
+    ("Volume 2", "infraopt-transport", "Ch 1–12: Dual turn graphs & gravity OD, UE/SO & Braess, cordon tolls & DNDP, MAXBAND sweep, Signal MPC, EV-CVRPTW, transit Pareto, blocking+crew, bundled MR&R, work zones, CVaR DRT, safe RL ramp shield", "02_vol02_transport"),
+    ("Volume 3", "infraopt-water", "Ch 1–12: Audit & HGL profile, DN sizing & NLP, PRV & FAVAD, ToU pumping, VSD peak shaving, tank MPC, MCLP & N-1 sensors, multi-storm detention, WWTP biogas CHP, main renewal, CVaR drought supply, safe RL pressure shield", "03_vol03_water"),
+    ("Volume 4", "infraopt-power", "Ch 1–12: Grid audit & pu profile, ED & piecewise merit order, DC-OPF & N-1 LMPs, UC/hydro/uplift, BESS sweeps, smart EV depot, microgrid MPC, decarbonization frontier, TEP Big-M, grid renewal vs greedy, CVaR dispatch, safe RL inverter shield", "04_vol04_power"),
+    ("Volume 5", "infraopt-structural", "Ch 1–12: Maxwell audit & DSM, truss LP & sweeps, steel buckling MILP, RC beam NLP/SCM, NSGA-II cost-carbon archetypes, seismic vs greedy, 1R1C holdout, HVAC MPC, HP buffer tank, envelope MILP, CVaR weather, safe RL HVAC shield", "05_vol05_structural"),
+    ("Volume 6", "infraopt-lifecycle", "Ch 1–12: ISO 55000 audit & backlog, Weibull censoring, Markov VoI, cross-sector capital & equity floors, Dig-Once vs siloed, PdM/spares sweeps, GPR vs random, ML warm start, 4-regime drift ROC, 3D Pareto, grounding guard & SHA-256 gate", "06–12_vol06_*"),
 ]
 
 cols = st.columns(3)

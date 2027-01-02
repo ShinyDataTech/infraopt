@@ -38,10 +38,10 @@ def test_water_audit_and_discrete_pipe_sizing():
 
     cat = pd.DataFrame(
         [
-            {"dn_label": "DN200", "diameter_m": 0.19, "hazen_c": 135.0, "annual_cost_per_m_nzd": 45.0},
-            {"dn_label": "DN250", "diameter_m": 0.24, "hazen_c": 135.0, "annual_cost_per_m_nzd": 62.0},
-            {"dn_label": "DN300", "diameter_m": 0.29, "hazen_c": 135.0, "annual_cost_per_m_nzd": 84.0},
-            {"dn_label": "DN400", "diameter_m": 0.38, "hazen_c": 135.0, "annual_cost_per_m_nzd": 128.0},
+            {"dn_label": "DN200", "diameter_m": 0.19, "hazen_c": 135.0, "annual_cost_per_m_dollar": 45.0},
+            {"dn_label": "DN250", "diameter_m": 0.24, "hazen_c": 135.0, "annual_cost_per_m_dollar": 62.0},
+            {"dn_label": "DN300", "diameter_m": 0.29, "hazen_c": 135.0, "annual_cost_per_m_dollar": 84.0},
+            {"dn_label": "DN400", "diameter_m": 0.38, "hazen_c": 135.0, "annual_cost_per_m_dollar": 128.0},
         ]
     )
     res = solve_discrete_pipe_sizing(pipes, cat, max_velocity_ms=2.5, max_total_head_loss_m=40.0)
@@ -52,11 +52,11 @@ def test_water_audit_and_discrete_pipe_sizing():
 def test_prv_and_pumping_recipes():
     zones = pd.DataFrame(
         [
-            {"zone_id": "Z1", "base_pressure_m": 62.0, "min_pressure_m": 30.0, "leak_cost_per_m_yr_nzd": 2200.0},
-            {"zone_id": "Z2", "base_pressure_m": 58.0, "min_pressure_m": 28.0, "leak_cost_per_m_yr_nzd": 1900.0},
+            {"zone_id": "Z1", "base_pressure_m": 62.0, "min_pressure_m": 30.0, "leak_cost_per_m_yr_dollar": 2200.0},
+            {"zone_id": "Z2", "base_pressure_m": 58.0, "min_pressure_m": 28.0, "leak_cost_per_m_yr_dollar": 1900.0},
         ]
     )
-    prvs = pd.DataFrame([{"prv_id": "PRV1", "annual_capex_nzd": 14_000.0, "max_drop_m": 30.0}])
+    prvs = pd.DataFrame([{"prv_id": "PRV1", "annual_capex_dollar": 14_000.0, "max_drop_m": 30.0}])
     prv_res = solve_prv_placement(zones, prvs, {"Z1": ["PRV1"], "Z2": ["PRV1"]})
     assert prv_res.status.lower() == "optimal"
     assert prv_res.avg_pressure_after_m < prv_res.avg_pressure_before_m
@@ -96,11 +96,11 @@ def test_tank_mpc_sensors_and_detention():
     )
     sites = pd.DataFrame(
         [
-            {"site_id": "S1", "install_cost_nzd": 20_000.0},
-            {"site_id": "S2", "install_cost_nzd": 25_000.0},
+            {"site_id": "S1", "install_cost_dollar": 20_000.0},
+            {"site_id": "S2", "install_cost_dollar": 25_000.0},
         ]
     )
-    sens = solve_sensor_placement_mclp(events, sites, {"E1": ["S1"], "E2": ["S1", "S2"], "E3": ["S2"]}, budget_nzd=30_000.0)
+    sens = solve_sensor_placement_mclp(events, sites, {"E1": ["S1"], "E2": ["S1", "S2"], "E3": ["S2"]}, budget_dollar=30_000.0)
     assert sens.status.lower() == "optimal"
     assert sens.selected_sites == ["S2"]
     assert sens.total_weight_covered == pytest.approx(35.0)
@@ -112,7 +112,7 @@ def test_tank_mpc_sensors_and_detention():
 
 def test_wwtp_renewal_stochastic_and_shield():
     wwtp = solve_wwtp_energy_dispatch(
-        tariff_nzd_kwh=[0.10, 0.12, 0.35, 0.38, 0.15, 0.10],
+        tariff_dollar_kwh=[0.10, 0.12, 0.35, 0.38, 0.15, 0.10],
         oxygen_req_kg_h=[100.0] * 6,
         base_load_kw=[80.0] * 6,
         biogas_prod_m3_h=[60.0] * 6,
@@ -123,18 +123,18 @@ def test_wwtp_renewal_stochastic_and_shield():
 
     mains = pd.DataFrame(
         [
-            {"pipe_id": "M1", "length_m": 300.0, "breaks_per_yr": 1.8, "cost_per_break_nzd": 24_000.0, "replace_cost_nzd": 180_000.0},
-            {"pipe_id": "M2", "length_m": 400.0, "breaks_per_yr": 0.9, "cost_per_break_nzd": 20_000.0, "replace_cost_nzd": 220_000.0},
+            {"pipe_id": "M1", "length_m": 300.0, "breaks_per_yr": 1.8, "cost_per_break_dollar": 24_000.0, "replace_cost_dollar": 180_000.0},
+            {"pipe_id": "M2", "length_m": 400.0, "breaks_per_yr": 0.9, "cost_per_break_dollar": 20_000.0, "replace_cost_dollar": 220_000.0},
         ]
     )
-    ren = solve_water_main_renewal(mains, annual_budget_nzd=200_000.0, horizon_years=5)
+    ren = solve_water_main_renewal(mains, annual_budget_dollar=200_000.0, horizon_years=5)
     assert ren.status.lower() == "optimal"
     assert ren.risk_reduction_pct > 0.0
 
     sources = pd.DataFrame(
         [
-            {"source_id": "River", "reserve_cost_nzd_ml": 180.0, "var_cost_nzd_ml": 120.0, "max_capacity_ml": 120.0},
-            {"source_id": "Bore", "reserve_cost_nzd_ml": 320.0, "var_cost_nzd_ml": 260.0, "max_capacity_ml": 80.0},
+            {"source_id": "River", "reserve_cost_dollar_ml": 180.0, "var_cost_dollar_ml": 120.0, "max_capacity_ml": 120.0},
+            {"source_id": "Bore", "reserve_cost_dollar_ml": 320.0, "var_cost_dollar_ml": 260.0, "max_capacity_ml": 80.0},
         ]
     )
     scens = pd.DataFrame(
@@ -147,7 +147,7 @@ def test_wwtp_renewal_stochastic_and_shield():
     )
     sup = solve_stochastic_water_supply(sources, scens)
     assert sup.status.lower() == "optimal"
-    assert sup.vss_savings_nzd >= 0.0
+    assert sup.vss_savings_dollar >= 0.0
 
     sh = project_safe_pump_flows([20.0, 20.0], [10.0, 10.0], [100.0, 100.0], station_min_total_m3h=80.0, station_max_total_m3h=150.0)
     assert sh.was_modified is True

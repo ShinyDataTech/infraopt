@@ -1,0 +1,13 @@
+asset_id,asset_name,asset_class,health_index,fail_prob_per_yr,consequence_cost_dollar,replace_cost_dollar
+TX01,Clearwater T1 220/33kV,Transformer,32,0.085,2400000.0,780000.0
+TX02,Civic Spine T2 220/33kV,Transformer,28,0.095,2850000.0,850000.0
+TX03,Harbor Port T3 220/33kV,Transformer,41,0.068,2100000.0,690000.0
+TX04,Crestview T1 220/33kV,Transformer,48,0.052,1650000.0,620000.0
+TX05,Eastway Aux T4 220/33kV,Transformer,56,0.041,1300000.0,540000.0
+CB01,Northridge CB-12 220kV,Switchgear,36,0.074,980000.0,320000.0
+CB02,Civic Spine CB-07 220kV,Switchgear,44,0.060,860000.0,295000.0
+CB03,Harbor Bus-Coupler CB-03,Switchgear,39,0.071,1050000.0,340000.0
+FD01,Harbor Cold-Chain 33kV,Feeder,31,0.105,720000.0,245000.0
+FD02,Hospital Ring 33kV,Feeder,29,0.112,920000.0,290000.0
+FD03,Crestview West 33kV,Feeder,52,0.062,480000.0,210000.0
+FD04,Downtown Metro 33kV,Feeder,46,0.078,650000.0,260000.0

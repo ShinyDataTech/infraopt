@@ -1,0 +1,13 @@
+project_id,corridor_id,sector,direct_cost_dollar,annual_risk_cost_dollar
+DO-W1,Harbor_Blvd,water,340000.0,115000.0
+DO-R1,Harbor_Blvd,transport,240000.0,78000.0
+DO-P1,Harbor_Blvd,power,210000.0,68000.0
+DO-W2,Civic_Spine,water,310000.0,102000.0
+DO-R2,Civic_Spine,transport,220000.0,72000.0
+DO-F1,Civic_Spine,fiber,110000.0,36000.0
+DO-W3,Northridge_Ave,water,260000.0,82000.0
+DO-P2,Northridge_Ave,power,190000.0,60000.0
+DO-R3,Northridge_Ave,transport,180000.0,54000.0
+DO-W4,Westring_Rd,water,230000.0,70000.0
+DO-R4,Westring_Rd,transport,165000.0,49000.0
+DO-F2,Westring_Rd,fiber,95000.0,29000.0

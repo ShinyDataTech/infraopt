@@ -1,0 +1,5 @@
+line_id,from_bus,to_bus,x_pu,limit_mw,annual_capex_dollar,corridor_name
+CN01,B1,B4,0.10,160.0,1450000.0,Clearwater-Civic Express 220kV
+CN02,B2,B6,0.13,140.0,1680000.0,Northridge-Harbor Coastal 220kV
+CN03,B1,B3,0.11,130.0,980000.0,Clearwater-Crestview Parallel 220kV
+CN04,B3,B6,0.12,125.0,1220000.0,Crestview-Harbor Tie Upgrade

@@ -1,0 +1,7 @@
+bus_id,bus_name,bus_type,base_kv,load_mw,zone_name
+B1,Clearwater Hydro,slack,220.0,0.0,Upper Catchment
+B2,Northridge Wind & Solar,pv,220.0,45.0,Northridge Plateau
+B3,Crestview Substation,pq,220.0,85.0,Zone-1 Crestview
+B4,Civic Spine Substation,pq,220.0,110.0,Zone-2 Civic Spine
+B5,Eastway Thermal & BESS,pv,220.0,60.0,Zone-2 Eastway
+B6,Harbor Industrial & Port,pq,220.0,120.0,Zone-3 Harbor

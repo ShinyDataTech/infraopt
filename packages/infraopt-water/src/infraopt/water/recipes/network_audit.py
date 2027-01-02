@@ -1,4 +1,7 @@
-"""Recipe 3.1: Water distribution network connectivity, source, dead-end, and elevation audit."""
+"""Recipe 3.1: Water distribution network audit and hydraulic grade line (HGL) profile."""
+
+import math
+from collections import deque
 
 import networkx as nx
 import pandas as pd
@@ -17,6 +20,40 @@ class WaterAuditReport(BaseModel):
     elevation_outliers: list[str]
     passed: bool
     issues: list[str]
+
+
+class ElevationProfileItem(BaseModel):
+    node_id: str
+    zone_name: str
+    elevation_m: float
+    hgl_m: float
+    head_loss_from_source_m: float
+    pressure_m: float
+    low_pressure_flag: bool
+
+
+class PipeHydraulicItem(BaseModel):
+    pipe_id: str
+    from_node: str
+    to_node: str
+    flow_m3s: float
+    diameter_m: float
+    velocity_ms: float
+    head_loss_m: float
+    high_velocity_flag: bool
+
+
+class HydraulicProfileReport(BaseModel):
+    source_id: str
+    source_head_m: float
+    min_pressure_m: float
+    max_pressure_m: float
+    max_velocity_ms: float
+    total_head_loss_m: float
+    low_pressure_nodes: list[str]
+    high_velocity_pipes: list[str]
+    nodes: list[ElevationProfileItem]
+    pipes: list[PipeHydraulicItem]
 
 
 def audit_water_network(
@@ -105,3 +142,103 @@ def audit_water_network(
         issues=issues,
     )
     return graph, report
+
+
+def compute_hydraulic_profile(
+    junctions_df: pd.DataFrame,
+    pipes_df: pd.DataFrame,
+    min_pressure_threshold_m: float = 25.0,
+    max_velocity_threshold_ms: float = 2.5,
+) -> HydraulicProfileReport:
+    """Compute Hazen-Williams pipe velocities, head losses, and BFS nodal HGL/pressure profile."""
+    j_map = {str(r.node_id): r for r in junctions_df.itertuples(index=False)}
+    sources = [
+        str(r.node_id)
+        for r in junctions_df.itertuples(index=False)
+        if str(r.node_type).lower() in {"tank", "reservoir"}
+    ]
+    if not sources:
+        raise ValueError("No reservoir or tank source node found in junctions_df.")
+    src = sources[0]
+    src_head = float(j_map[src].elevation_m)
+
+    adj: dict[str, list[tuple[str, float, str]]] = {nid: [] for nid in j_map}
+    pipe_items: list[PipeHydraulicItem] = []
+    tot_hf = 0.0
+    high_v: list[str] = []
+
+    for r in pipes_df.itertuples(index=False):
+        if str(r.status).lower() != "open":
+            continue
+        u, v = str(r.from_node), str(r.to_node)
+        L = float(r.length_m)
+        D = float(r.diameter_m)
+        C = float(r.hazen_c)
+        Q = max(0.0, float(r.flow_m3s))
+        vel = (4.0 * Q) / (math.pi * D * D) if D > 0 else 0.0
+        hf = 10.67 * L * (Q**1.852) / ((C**1.852) * (D**4.8704)) if (Q > 0 and D > 0) else 0.0
+        flag_v = vel > max_velocity_threshold_ms
+        if flag_v:
+            high_v.append(str(r.pipe_id))
+        tot_hf += hf
+        pipe_items.append(
+            PipeHydraulicItem(
+                pipe_id=str(r.pipe_id),
+                from_node=u,
+                to_node=v,
+                flow_m3s=round(Q, 3),
+                diameter_m=round(D, 3),
+                velocity_ms=round(vel, 3),
+                head_loss_m=round(hf, 3),
+                high_velocity_flag=flag_v,
+            )
+        )
+        adj[u].append((v, hf, str(r.pipe_id)))
+
+    # Shortest cumulative head-loss tree from source (directed downstream)
+    hgl_map: dict[str, float] = {src: src_head}
+    q = deque([src])
+    while q:
+        u = q.popleft()
+        for v, hf, _ in adj.get(u, []):
+            cand_hgl = hgl_map[u] - hf
+            if v not in hgl_map or cand_hgl > hgl_map[v]:
+                hgl_map[v] = cand_hgl
+                q.append(v)
+
+    node_items: list[ElevationProfileItem] = []
+    low_p: list[str] = []
+    for nid, jr in j_map.items():
+        elev = float(jr.elevation_m)
+        hgl = hgl_map.get(nid, elev)
+        loss = src_head - hgl
+        press = hgl - elev
+        flag_p = nid != src and press < min_pressure_threshold_m
+        if flag_p:
+            low_p.append(nid)
+        zname = str(getattr(jr, "zone_name", nid))
+        node_items.append(
+            ElevationProfileItem(
+                node_id=nid,
+                zone_name=zname,
+                elevation_m=round(elev, 2),
+                hgl_m=round(hgl, 2),
+                head_loss_from_source_m=round(loss, 2),
+                pressure_m=round(press, 2),
+                low_pressure_flag=flag_p,
+            )
+        )
+
+    j_press = [n.pressure_m for n in node_items if n.node_id != src]
+    return HydraulicProfileReport(
+        source_id=src,
+        source_head_m=round(src_head, 2),
+        min_pressure_m=round(min(j_press) if j_press else 0.0, 2),
+        max_pressure_m=round(max(j_press) if j_press else 0.0, 2),
+        max_velocity_ms=round(max((p.velocity_ms for p in pipe_items), default=0.0), 3),
+        total_head_loss_m=round(tot_hf, 2),
+        low_pressure_nodes=sorted(low_p),
+        high_velocity_pipes=sorted(high_v),
+        nodes=node_items,
+        pipes=pipe_items,
+    )

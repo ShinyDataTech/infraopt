@@ -1,0 +1,13 @@
+vehicle_id,vehicle_class,arrival_slot,departure_slot,max_power_kw,energy_req_kwh
+EV01,Transit_Bus,0,6,60.0,180.0
+EV02,Transit_Bus,0,7,60.0,210.0
+EV03,Transit_Bus,1,8,60.0,195.0
+EV04,Transit_Bus,1,7,60.0,175.0
+EV05,Transit_Bus,2,9,60.0,200.0
+EV06,Transit_Bus,2,8,60.0,165.0
+EV07,Service_Van,0,10,30.0,90.0
+EV08,Service_Van,1,11,30.0,85.0
+EV09,Service_Van,3,12,30.0,95.0
+EV10,Shuttle_Bus,14,22,50.0,140.0
+EV11,Shuttle_Bus,15,23,50.0,150.0
+EV12,Service_Van,16,24,30.0,80.0

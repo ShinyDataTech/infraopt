@@ -1,4 +1,4 @@
-"""Recipe 3.6: Receding-horizon tank level MPC with soft reserve slack (SciPy HiGHS)."""
+"""Recipe 3.6: Receding-horizon tank level MPC vs. rule-based hysteresis & forecast noise."""
 
 import numpy as np
 from pydantic import BaseModel
@@ -7,11 +7,23 @@ from scipy.optimize import linprog
 
 class TankMPCResult(BaseModel):
     status: str
-    total_energy_cost_nzd: float
+    total_energy_cost_dollar: float
     min_tank_volume_m3: float
     max_tank_volume_m3: float
     tank_volume_m3: list[float]
     pump_flow_m3h: list[float]
+
+
+class TankMPCComparisonResult(BaseModel):
+    mpc_perfect: TankMPCResult
+    mpc_noisy: TankMPCResult
+    rule_based_cost_dollar: float
+    rule_based_min_vol_m3: float
+    rule_based_max_vol_m3: float
+    rule_based_volumes_m3: list[float]
+    rule_based_flows_m3h: list[float]
+    perfect_savings_pct: float
+    noisy_savings_pct: float
 
 
 def solve_tank_mpc_step(
@@ -21,7 +33,7 @@ def solve_tank_mpc_step(
     v_min_m3: float = 200.0,
     v_max_m3: float = 1200.0,
     v_target_m3: float = 600.0,
-    q_max_m3h: float = 150.0,
+    q_max_m3h: float = 220.0,
     kwh_per_m3: float = 0.45,
     dt_h: float = 1.0,
     reserve_slack_penalty: float = 500.0,
@@ -31,7 +43,6 @@ def solve_tank_mpc_step(
     prices = np.asarray(tariff_forecast, dtype=float)
     demands = np.asarray(demand_forecast_m3h, dtype=float)
 
-    # Variables: [q (0..H-1), s_low (H..2H-1), s_high (2H..3H-1), s_term (3H)]
     c = np.concatenate(
         [
             prices * kwh_per_m3 * dt_h,
@@ -48,15 +59,12 @@ def solve_tank_mpc_step(
     zero_col = np.zeros((H, 1))
     cum_demand = np.cumsum(demands) * dt_h
 
-    # Upper bound: L @ q - s_high <= v_max - v_init + cum_demand
     A_hi = np.hstack([L, zeros_H, -eye_H, zero_col])
     b_hi = v_max_m3 - v_init_m3 + cum_demand
 
-    # Lower bound: -L @ q - s_low <= v_init - v_min - cum_demand
     A_lo = np.hstack([-L, -eye_H, zeros_H, zero_col])
     b_lo = v_init_m3 - v_min_m3 - cum_demand
 
-    # Terminal target: -L[-1] @ q - s_term <= v_init - v_target - cum_demand[-1]
     A_term = np.hstack([-L[-1:, :], np.zeros((1, 2 * H)), np.array([[-1.0]])])
     b_term = np.array([v_init_m3 - v_target_m3 - cum_demand[-1]])
 
@@ -78,6 +86,7 @@ def simulate_tank_mpc(
     tariffs: list[float],
     actual_demands_m3h: list[float],
     horizon: int = 24,
+    forecast_demands_m3h: list[float] | None = None,
     **kwargs,
 ) -> TankMPCResult:
     """Run a full closed-loop rolling-horizon tank MPC simulation."""
@@ -87,13 +96,14 @@ def simulate_tank_mpc(
     tot_cost = 0.0
     dt_h = float(kwargs.get("dt_h", 1.0))
     kwh_per_m3 = float(kwargs.get("kwh_per_m3", 0.45))
+    fcst = forecast_demands_m3h if forecast_demands_m3h is not None else actual_demands_m3h
 
     for t in range(len(tariffs)):
         end = min(t + horizon, len(tariffs))
         q_cmd, _ = solve_tank_mpc_step(
             v_init_m3=v,
             tariff_forecast=tariffs[t:end],
-            demand_forecast_m3h=actual_demands_m3h[t:end],
+            demand_forecast_m3h=fcst[t:end],
             **kwargs,
         )
         q_hist.append(round(q_cmd, 2))
@@ -103,9 +113,86 @@ def simulate_tank_mpc(
 
     return TankMPCResult(
         status="optimal",
-        total_energy_cost_nzd=round(tot_cost, 2),
+        total_energy_cost_dollar=round(tot_cost, 2),
         min_tank_volume_m3=round(min(v_hist), 1),
         max_tank_volume_m3=round(max(v_hist), 1),
         tank_volume_m3=v_hist,
         pump_flow_m3h=q_hist,
+    )
+
+
+def compare_tank_mpc_vs_rule_based(
+    v_init_m3: float,
+    tariffs: list[float],
+    actual_demands_m3h: list[float],
+    low_trigger_m3: float = 420.0,
+    high_trigger_m3: float = 950.0,
+    v_min_m3: float = 200.0,
+    v_max_m3: float = 1200.0,
+    v_target_m3: float = 600.0,
+    q_max_m3h: float = 220.0,
+    kwh_per_m3: float = 0.45,
+    horizon: int = 12,
+    forecast_bias_pct: float = 10.0,
+) -> TankMPCComparisonResult:
+    """Compare rule-based SCADA hysteresis vs. receding-horizon MPC (perfect & biased forecast)."""
+    mpc_perf = simulate_tank_mpc(
+        v_init_m3=v_init_m3,
+        tariffs=tariffs,
+        actual_demands_m3h=actual_demands_m3h,
+        horizon=horizon,
+        v_min_m3=v_min_m3,
+        v_max_m3=v_max_m3,
+        v_target_m3=v_target_m3,
+        q_max_m3h=q_max_m3h,
+        kwh_per_m3=kwh_per_m3,
+    )
+    noisy_fcst = [d * (1.0 + forecast_bias_pct / 100.0 * (1.0 if i % 2 == 0 else -0.5)) for i, d in enumerate(actual_demands_m3h)]
+    mpc_noisy = simulate_tank_mpc(
+        v_init_m3=v_init_m3,
+        tariffs=tariffs,
+        actual_demands_m3h=actual_demands_m3h,
+        forecast_demands_m3h=noisy_fcst,
+        horizon=horizon,
+        v_min_m3=v_min_m3,
+        v_max_m3=v_max_m3,
+        v_target_m3=v_target_m3,
+        q_max_m3h=q_max_m3h,
+        kwh_per_m3=kwh_per_m3,
+    )
+
+    # Classic SCADA hysteresis rule (tariff-blind)
+    v = float(v_init_m3)
+    pump_on = False
+    rb_vols = [round(v, 1)]
+    rb_flows: list[float] = []
+    rb_cost = 0.0
+    for t, dem in enumerate(actual_demands_m3h):
+        if v <= low_trigger_m3:
+            pump_on = True
+        elif v >= high_trigger_m3:
+            pump_on = False
+        q_cmd = q_max_m3h if pump_on else 0.0
+        # Prevent physical overflow/empty
+        if v + q_cmd - dem > v_max_m3:
+            q_cmd = max(0.0, v_max_m3 - v + dem)
+        if v + q_cmd - dem < v_min_m3:
+            q_cmd = min(q_max_m3h, v_min_m3 - v + dem)
+        rb_flows.append(round(q_cmd, 2))
+        rb_cost += tariffs[t] * kwh_per_m3 * q_cmd
+        v = v + q_cmd - dem
+        rb_vols.append(round(v, 1))
+
+    perf_pct = ((rb_cost - mpc_perf.total_energy_cost_dollar) / rb_cost) * 100.0 if rb_cost > 0 else 0.0
+    noisy_pct = ((rb_cost - mpc_noisy.total_energy_cost_dollar) / rb_cost) * 100.0 if rb_cost > 0 else 0.0
+    return TankMPCComparisonResult(
+        mpc_perfect=mpc_perf,
+        mpc_noisy=mpc_noisy,
+        rule_based_cost_dollar=round(rb_cost, 2),
+        rule_based_min_vol_m3=round(min(rb_vols), 1),
+        rule_based_max_vol_m3=round(max(rb_vols), 1),
+        rule_based_volumes_m3=rb_vols,
+        rule_based_flows_m3h=rb_flows,
+        perfect_savings_pct=round(perf_pct, 1),
+        noisy_savings_pct=round(noisy_pct, 1),
     )

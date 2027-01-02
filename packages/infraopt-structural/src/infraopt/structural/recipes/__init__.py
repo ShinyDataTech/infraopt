@@ -1,73 +1,151 @@
-"""Volume 5 structural and building systems optimization recipes."""
+"""Volume 5 structural & building systems optimization recipes (core 5.1-5.12 + 5.1b-5.12b)."""
 
 from infraopt.structural.recipes.cost_carbon_pareto import (
-    FloorGridProblem,
+    StructuralArchetypeItem,
+    StructuralComparisonReport,
     StructuralParetoResult,
+    compare_structural_grid_systems,
     solve_structural_cost_carbon_pareto,
 )
 from infraopt.structural.recipes.envelope_retrofit import (
+    EnvelopeBudgetPoint,
     EnvelopeRetrofitResult,
     RetrofitMeasurePlan,
     solve_envelope_retrofit_portfolio,
+    sweep_envelope_budget_and_carbon_pareto,
 )
-from infraopt.structural.recipes.frame_audit import StructuralAuditReport, audit_2d_truss
+from infraopt.structural.recipes.frame_audit import (
+    MemberForceItem,
+    NodeDisplacementItem,
+    StructuralAuditReport,
+    TrussAnalysisResult,
+    audit_2d_truss,
+    compute_truss_stiffness_and_reactions,
+)
 from infraopt.structural.recipes.heat_pump_storage import (
+    DemandChargeSweepPoint,
     HeatPumpStorageResult,
+    HeatPumpSweepReport,
+    TankSizeSweepPoint,
     solve_heat_pump_storage,
+    sweep_heat_pump_tank_and_demand_charge,
 )
 from infraopt.structural.recipes.hvac_mpc import (
+    ComfortBandPoint,
+    HVACComparisonResult,
     HVACMPCResult,
+    compare_hvac_mpc_vs_thermostat,
     simulate_hvac_mpc,
     solve_hvac_mpc_step,
 )
-from infraopt.structural.recipes.rc_beam_nlp import RCBeamResult, solve_rc_beam_sizing
+from infraopt.structural.recipes.rc_beam_nlp import (
+    RCBeamResult,
+    RCBeamSweepPoint,
+    RCBeamSweepReport,
+    SCMComparisonItem,
+    solve_rc_beam_sizing,
+    sweep_rc_beam_cost_carbon,
+)
 from infraopt.structural.recipes.rc_calibration import (
     RCCalibrationResult,
+    RCValidationReport,
+    ThermalMassCurve,
     calibrate_1r1c_zone,
     simulate_1r1c,
+    validate_1r1c_and_precool_sensitivity,
 )
 from infraopt.structural.recipes.safe_building_shield import (
+    BuildingShieldEpisodeResult,
     BuildingShieldResult,
+    BuildingShieldStepRecord,
     project_safe_hvac_control,
+    simulate_building_shield_episode,
 )
 from infraopt.structural.recipes.seismic_retrofit import (
     RetrofitPlanItem,
+    SeismicBudgetPoint,
     SeismicRetrofitResult,
     solve_seismic_retrofit_portfolio,
+    sweep_seismic_budget_frontier,
 )
 from infraopt.structural.recipes.steel_catalog_milp import (
     MemberSectionPlan,
     SteelCatalogResult,
+    SteelComparisonReport,
+    compare_continuous_vs_discrete_steel,
     solve_steel_catalog_milp,
 )
 from infraopt.structural.recipes.stochastic_weather import (
+    CVaRWeatherResult,
     StochasticWeatherResult,
+    WeatherRiskFrontierPoint,
+    WeatherScenarioOutcome,
+    solve_cvar_building_dispatch,
     solve_stochastic_building_dispatch,
+    sweep_weather_risk_frontier,
 )
-from infraopt.structural.recipes.truss_sizing_lp import TrussSizingResult, solve_truss_sizing_lp
+from infraopt.structural.recipes.truss_sizing_lp import (
+    DepthSweepPoint,
+    StressSweepPoint,
+    TrussSensitivityReport,
+    TrussSizingResult,
+    solve_truss_sizing_lp,
+    sweep_truss_stress_and_depth,
+)
 
 __all__ = [
+    "BuildingShieldEpisodeResult",
     "BuildingShieldResult",
+    "BuildingShieldStepRecord",
+    "CVaRWeatherResult",
+    "ComfortBandPoint",
+    "DemandChargeSweepPoint",
+    "DepthSweepPoint",
+    "EnvelopeBudgetPoint",
     "EnvelopeRetrofitResult",
-    "FloorGridProblem",
+    "HVACComparisonResult",
     "HVACMPCResult",
     "HeatPumpStorageResult",
+    "HeatPumpSweepReport",
+    "MemberForceItem",
     "MemberSectionPlan",
+    "NodeDisplacementItem",
     "RCBeamResult",
+    "RCBeamSweepPoint",
+    "RCBeamSweepReport",
     "RCCalibrationResult",
+    "RCValidationReport",
     "RetrofitMeasurePlan",
     "RetrofitPlanItem",
+    "SCMComparisonItem",
+    "SeismicBudgetPoint",
     "SeismicRetrofitResult",
     "SteelCatalogResult",
+    "SteelComparisonReport",
     "StochasticWeatherResult",
+    "StressSweepPoint",
+    "StructuralArchetypeItem",
     "StructuralAuditReport",
+    "StructuralComparisonReport",
     "StructuralParetoResult",
+    "TankSizeSweepPoint",
+    "ThermalMassCurve",
+    "TrussAnalysisResult",
+    "TrussSensitivityReport",
     "TrussSizingResult",
+    "WeatherRiskFrontierPoint",
+    "WeatherScenarioOutcome",
     "audit_2d_truss",
     "calibrate_1r1c_zone",
+    "compare_continuous_vs_discrete_steel",
+    "compare_hvac_mpc_vs_thermostat",
+    "compare_structural_grid_systems",
+    "compute_truss_stiffness_and_reactions",
     "project_safe_hvac_control",
     "simulate_1r1c",
+    "simulate_building_shield_episode",
     "simulate_hvac_mpc",
+    "solve_cvar_building_dispatch",
     "solve_envelope_retrofit_portfolio",
     "solve_heat_pump_storage",
     "solve_hvac_mpc_step",
@@ -77,4 +155,11 @@ __all__ = [
     "solve_stochastic_building_dispatch",
     "solve_structural_cost_carbon_pareto",
     "solve_truss_sizing_lp",
+    "sweep_envelope_budget_and_carbon_pareto",
+    "sweep_heat_pump_tank_and_demand_charge",
+    "sweep_rc_beam_cost_carbon",
+    "sweep_seismic_budget_frontier",
+    "sweep_truss_stress_and_depth",
+    "sweep_weather_risk_frontier",
+    "validate_1r1c_and_precool_sensitivity",
 ]

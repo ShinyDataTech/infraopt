@@ -1,4 +1,4 @@
-asset_id,sector,install_year,expected_life_yr,replacement_cost_nzd,condition_state,cof_score
+asset_id,sector,install_year,expected_life_yr,replacement_cost_dollar,condition_state,cof_score
 RD-001,transport,1998,30,850000.0,4,4.5
 BR-002,transport,1975,65,4200000.0,3,5.0
 WT-003,water,1972,55,1400000.0,5,4.8

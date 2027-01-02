@@ -1,0 +1,9 @@
+sku_id,sector,annual_failure_rate,lead_time_days,holding_cost_dollar_yr,stockout_penalty_dollar
+BRG-6208,water,2.6,45.0,650.0,19000.0
+IMP-300,water,1.4,60.0,2100.0,52000.0
+INV-50KW,power,0.9,90.0,4200.0,98000.0
+BUSH-220,power,0.6,120.0,5800.0,145000.0
+COMP-H12,building,1.1,75.0,3100.0,68000.0
+VFD-37KW,building,1.5,50.0,1800.0,41000.0
+CTRL-SG4,transport,2.1,40.0,950.0,28000.0
+GEAR-ET1,transport,0.8,85.0,3600.0,82000.0

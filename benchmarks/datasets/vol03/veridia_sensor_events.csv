@@ -1,0 +1,11 @@
+event_id,event_name,risk_weight,event_type
+E01,Northridge Trunk Burst,28.0,burst
+E02,Riverview Backflow Alert,32.0,quality
+E03,Crestview High Pressure Surge,18.0,pressure
+E04,Crestview East Chloramine Drop,22.0,quality
+E05,Civic Spine Valve Leak,20.0,burst
+E06,Civic Plaza Contamination,35.0,quality
+E07,Midtown Hospital Low Pressure,30.0,pressure
+E08,Harbor North Pipe Rupture,24.0,burst
+E09,Harbor Industrial Cross-Conn,26.0,quality
+E10,Lakeside Dead-End Stagnation,15.0,quality

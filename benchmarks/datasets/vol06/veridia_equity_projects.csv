@@ -1,0 +1,15 @@
+project_id,project_name,sector,district,cost_dollar,lifecycle_carbon_tco2e,equity_resilience_score
+EQ-01,Harbor Seawall & Culvert Rehab,water,Harbor,540000.0,210.0,88.0
+EQ-02,Civic Bus-Priority Signal Upgrade,transport,Civic,420000.0,165.0,82.0
+EQ-03,Northridge Substation BESS Link,power,Northridge,780000.0,130.0,91.0
+EQ-04,Westring Community Library Seismic,building,Westring,690000.0,145.0,94.0
+EQ-05,Eastside Stormwater Retention Basin,water,Eastside,610000.0,190.0,86.0
+EQ-06,Southgate EV Feeder Reinforcement,power,Southgate,520000.0,155.0,79.0
+EQ-07,Harbor Arterial Resurfacing,transport,Harbor,460000.0,340.0,62.0
+EQ-08,Civic Plaza HVAC Heat-Pump Retrofit,building,Civic,580000.0,120.0,84.0
+EQ-09,Northridge Cast-Iron Main Renewal,water,Northridge,710000.0,235.0,89.0
+EQ-10,Westring Active-Transit Greenway,transport,Westring,360000.0,95.0,90.0
+EQ-11,Southgate Solar-Microgrid Canopy,power,Southgate,640000.0,105.0,92.0
+EQ-12,Eastside Clinic Thermal Envelope,building,Eastside,490000.0,115.0,87.0
+EQ-13,Civic Spine Diesel Backup Upgrade,power,Civic,380000.0,420.0,54.0
+EQ-14,Harbor Freight Pavement Widening,transport,Harbor,820000.0,480.0,58.0

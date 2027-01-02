@@ -1,0 +1,15 @@
+duty_id,covered_pieces,paid_hours,cost_dollar,duty_type
+D01,P1|P2,4.5,245.0,morning
+D02,P2|P3,5.0,268.0,midday
+D03,P3|P4,4.5,240.0,afternoon
+D04,P1|P2|P3,7.5,410.0,straight
+D05,P4|P5,4.8,260.0,peak_pm
+D06,P5|P6,5.2,282.0,evening
+D07,P6|P7,4.6,252.0,late
+D08,P1|P4|P5,8.2,468.0,split
+D09,P2|P3|P6,8.0,448.0,straight
+D10,P3|P4|P5,7.8,430.0,straight
+D11,P7|P8,4.2,228.0,night
+D12,P5|P7|P8,8.5,495.0,split
+D13,P1|P2|P6|P7,9.6,595.0,overtime
+D14,P6|P7|P8,7.4,398.0,straight
